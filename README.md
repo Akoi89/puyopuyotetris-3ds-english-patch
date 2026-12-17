@@ -97,7 +97,7 @@ What stays Japanese, and why, is in [TESTING.md](TESTING.md).
 
 ### Checking a download
 
-These are the current files on the v1.0.0 tag; the tag's files are replaced in place with each build, so an older download will not match. The previous build's bundle zip stays on the tag until romhacking.net links the new one.
+These are the current files on the v1.0.0 tag; the tag's files are replaced in place with each build, so an older download will not match.
 
 | File | Bytes | SHA-256 |
 |---|---|---|
