@@ -104,7 +104,8 @@ published**; the LayeredFS zip is the published form of the same files. An updat
 was tried and withdrawn, because this game's code only ever opens the base RomFS (details
 in TESTING.md).
 
-What stays Japanese, and why, is in [TESTING.md](TESTING.md).
+In both editions, the electronic manual you open from the HOME menu is still in Japanese. What else
+stays Japanese, and why, is in [TESTING.md](TESTING.md).
 
 ### Checking a download
 
