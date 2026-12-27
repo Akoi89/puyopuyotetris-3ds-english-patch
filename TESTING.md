@@ -34,10 +34,10 @@ Sega's. Uninstall it and install the official update instead.
 
 ## How to tell which build you have
 
-- The title screen logo's pink subtitle strip reads **ENG 1.1.8** at its right
+- The title screen logo's pink subtitle strip reads **ENG 1.1.9** at its right
   end on both editions. The HOME menu jingle is the only way to tell which
   edition is running.
-- The console lists the base game as version **1.1.8** and the DLC as
+- The console lists the base game as version **1.1.9** and the DLC as
   **0.3.4**, on either edition (the fan build and the shipped DLC were
   0.0.0 / 0.1.0).
 - **Japanese-voice edition**: same title ID as the English-voice build, so
@@ -67,10 +67,9 @@ These are the ones I'd most like to hear about, because they're the ways this pa
 - **Later story chapters, and the 1.0.15 bubble fix.** DLC chapters and
   Chapter 1 have been played on a console; later story chapters and whether
   1.0.15's re-broken lines draw correctly are still worth reporting.
-- **Screenshots of any Adventure scene.** None of 1.0.15's line-break fix has
-  been seen running anywhere, so a screenshot of any story scene helps confirm
-  it drew the way it should. The same goes for 1.1.1's re-worded
-  lines: only the opening scene has been seen running.
+- **Screenshots of any Adventure scene.** I've only seen parts of nine scenes from Acts 2 to 7 in an emulator, with
+  test copies, so a screenshot of any story scene helps confirm that 1.0.15's line breaks and 1.1.1's re-worded
+  lines draw the way they should.
 - **Any battle shout, DLC voice line or story voice heard on hardware.** None
   of 1.1.0's or 1.1.1's re-leveled voices have been heard outside this
   project yet.
@@ -78,6 +77,9 @@ These are the ones I'd most like to hear about, because they're the ways this pa
   online screens I can't reach offline, so they haven't been seen running yet.
 - **1.1.1's new art on a console.** The mission screen's "New!" tag and
   the DLC stage's shop sign and icon were checked in Azahar, not yet on hardware.
+- **1.1.9 on a console.** It hasn't been on one yet. Most useful: the goals on an Adventure mission card, "Ready?" at the
+  start of a match, and the Solo and Multiplayer Arcade menus. On those tiles, look for labels that are blurry or still
+  Japanese. The top row and the mode name run off the edge of the tile in Sega's original too, so those two are fine.
 - **1.1.8 and DLC 0.3.4 on a console.** They haven't been on one yet. Most useful: EX chapter 9, scenes 4
   and 7, with the English voices (does each spoken line match the text on screen?), the story lines in EX chapters
   8 to 10, the lessons (does any line leave its white box?), and any picture that looks cut off or off-colour.
@@ -128,12 +130,12 @@ you're looking at something and you're not sure which side it falls on, just tel
   number, are still Japanese** on two replay and league screens.
 - **The right-hand column on the tournament screens is text the game builds
   itself, and it may read oddly.**
-- **Ten other pictures still show Japanese.** Mostly small tile previews I did not redraw: one picture holding six tile previews (league standings, stats, game settings, the EX chapter 8 tile, a replay tile and club info), three Solo Arcade tile pictures (their mode, level and counter labels), two rule-settings pictures (Classic, Wins, Margin Time and similar labels; I have not confirmed either is shown in the game), the vertical club sign-up label, the "this league's results" text at the top right of one result screen, and two Puzzle League emblem pictures (faint laurels, and a dark emblem I could not read).
+- **Six other pictures still show Japanese.** One picture holds six small previews from the online menus (league standings, stats, game settings, the EX chapter 8 tile, a replay tile and club info). The others are two rule-settings pictures (Classic, Wins, Margin Time and similar labels; I have not confirmed either is shown in the game), the vertical club sign-up label, and two Puzzle League emblem pictures (faint laurels, and a dark emblem I could not read).
 - **Score digits, 1P/2P/COM badges, You/New!/VS/ON/OFF** were already Latin.
 - **A few merged/rotated strings on the league result screen are Japanese**:
   the vertical "you lose"/"congratulations" art doesn't split cleanly from
   the artwork around it.
-- **Decorative screenshot thumbnails and the small "New Record" ornament are
+- **Some decorative screenshot thumbnails and the small "New Record" ornament are
   Japanese**, deliberately left as artwork.
 - **A faint Puzzle League medal crest stays Japanese.** Sega's own English
   version of that crest read worse once it was fitted here, so the Japanese
@@ -169,14 +171,15 @@ you're looking at something and you're not sure which side it falls on, just tel
 
 | | |
 |---|---|
-| Adventure bubble line widths | measured through each scene's own Latin atlas and calibrated to within 2 px against console photographs; every drawn line is at or under 193 px as of 1.0.15, but no 1.0.15 bubble has been seen running |
+| Adventure bubble line widths | measured through each scene's own Latin atlas and calibrated to within 2 px against console photographs; every drawn line is at or under 193 px as of 1.0.15; parts of nine scenes from Acts 2 to 7 were seen in an emulator with 1.1.9, and many of the other bubbles haven't been seen running |
 | 1.0.14 bubble raises | the Chapter 1 bubble was photographed drawing correctly on a New 3DS XL on 17 September 2026; the shared end-of-chapter script bubble has not been seen running |
-| 1.1.1's re-worded lines | the lines that had still carried the earlier fan translation's wording now carry Sega's; rewrapped and, where needed, given a taller bubble the same way as 1.0.15's fix; the opening scene of Chapter 1 played in Azahar on 28 September 2026, and its re-worded first line ("This is not good!") was seen and heard there; the other re-worded lines haven't been seen on screen yet |
+| 1.1.1's re-worded lines | the lines that had still carried the earlier fan translation's wording now carry Sega's; rewrapped and, where needed, given a taller bubble the same way as 1.0.15's fix; the opening scene of Chapter 1 played in Azahar on 28 September 2026, and its re-worded first line ("This is not good!") was seen and heard there; most of the other re-worded lines haven't been seen on screen yet |
 | Text, base and DLC | verified per font atlas section; **seen in the engine 2026-09-04** on the Options screen, Adventure map, and DLC chapters |
 | Font atlas swaps | verified by rendering the shipped text through the shipped atlas; confirmed on-screen where the boot below reached |
 | Battle, DLC and story voices | decoded back and compared to source; never heard on hardware. All 37 battle banks are this project's own encode at Sega's 32000 Hz (1,517 waves, verified); the 13 re-imported for 1.0.4 fix a sample-rate mismatch the fan build had left in; 1.1.0 re-levels the quiet battle and DLC voices and re-imports the crackly base-game story voices; 1.1.1 re-levels the base-game story voices a second time, gentler, toward the Japanese level; each pass re-verified byte for byte, but not yet heard outside this project |
 | 1.1.1's art (mission "New!" tag, Broadcast Station badges, DLC shop sign and icon) | rendered and reviewed as images; the "New!" tag and the DLC shop sign (stage preview and a live match) seen in Azahar on 28 September 2026; the Broadcast Station badges only as images, since those screens are online |
 | Character-select pick lines and title-screen announcer | verified by duration against Steam and I checked them by ear from the decoded clip |
+| 1.1.9 | both built base CIAs compared file by file with the 1.1.8 ones: eleven files differ: nine with redrawn pictures or letters, one with the pop-up line, and one with the title screen stamp. The sound files and the program file are identical. I compared the pictures side by side with the originals. In Azahar, 25 and 26 December 2026: both editions start and show ENG 1.1.9, and the redrawn Solo Arcade and Challenge previews are in English and look right. The star goals on four Adventure mission cards (points, a level and a time), the wins line on the Stats screen, "Ready?" in Versus and Swap, and "Game Type" and "Win Condition" on the Adventure map also look right. I saw the Multiplayer picture only through a test copy, by putting it on the Solo Arcade tiles. Parts of the opening scenes of Acts 2 to 7 (only Act 3's as far as its last line) and of three later story scenes also came up on screen in the English-voice edition, with test copies that move a later scene to the start of the story: no line I saw left its bubble. Not seen: the "Act 2" pop-up, the cleaned-up "to Clear" on Tetris mission targets, the Multiplayer Arcade menu itself, the Puzzle League heading, a console |
 | 1.1.8 and DLC 0.3.4 | every file in the four built CIAs compared with the 1.1.7 / 0.3.3 ones: only planned files differ, and in the text files only planned lines. The 763 English DLC story voices each matched by waveform to Sega's PC recording of the same line. Edited pictures looked at beside the originals. In Azahar (English-voice edition): menus, all the lessons, and the opening scenes of EX chapters 8 to 10, with the DLC's files laid over Sega's full DLC, because the DLC doesn't run there as released. The four patch zips were unpacked and applied and give the released files; the two LayeredFS zips were compared file by file. Not seen: a console, the changed voices in the game, EX chapter 9 from scene 2 on, the club greetings, the Japanese-voice edition running |
 | The DLC patch file | the steps in its readme were run as written, on a copy of the DLC dump with its console-specific bytes changed; both editions give the released DLC. The patch files up to 0.3.3 were made against a kind of file that Batch CIA 3DS Decryptor, the tool their readme named, doesn't make, so following the readme didn't work |
 | DLC 0.3.3's trim (701 contents down to 57) | Sega's DLC has 701 content slots and only 57 carry anything; the other 644 are identical empty placeholders, and each slot costs about 0.1 s at start. Measured on one tester's console (issue #1, 21 and 22 October 2026): no DLC installed 6.74 s, Sega's untouched DLC 91.9 s (1 min 32 s), the trimmed 57-content build 11.84 s. A test build with the same 57 contents (version 0.3.2) was played through on that console on 22 October 2026: all DLC skins, stages and EX chapter 8, no crashes. Both 0.3.3 CIAs were read back with a separate parser, 81 of 81 checks passing, and differ from the previous build only in five text tables. Not covered: a player has since installed 0.3.3 on a console and EX chapter 10 played, and nothing else in it has been reported; the Japanese-voice DLC 0.3.3 has not run; installing over an older 701-content DLC, and a save made with the full DLC, were not isolated by the one hardware test (the tester's report is the only evidence); the ticket still lists all 1,024 content indices while the file lists 57 (the test build had the same); the 0.3.3 patch file couldn't be applied by following its readme (see the row above) |
@@ -194,7 +197,7 @@ you're looking at something and you're not sure which side it falls on, just tel
 | Versus result screen | **I saw it in the game on 2026-09-04**: no hang, winner dialogue in English after the atlas-compact fix |
 | Emulator | **booted 2026-09-04**: Options screen, Adventure map, DLC chapters, Versus result screen, all in English. Later emulator runs, before the first hardware boot, also showed the boot notice screen and the Swap-mode call banners in English |
 | Real hardware | **booted 2026-09-06 (New 3DS) and 2026-09-07 (New 3DS XL, original 3DS)**, a few games played; DLC Adventure chapters played on a New 3DS XL on 14 and 16 September 2026, and Chapter 1 through to its end on 17 September (issue #1); no full story playthrough yet; 1.1.0's re-leveled battle shouts heard in a Versus match in Azahar, not yet on a console; 1.1.1 was booted in Azahar on 28 September 2026 (title screen, a Versus match on the DLC stage, Adventure Act 1); 1.1.2 and 1.1.3 have been checked on an emulator only, not yet on a console; 1.1.6 has run on an Old 3DS (Tee's profile, the stage 3-4 bubble and the Big Bang panel look right there); DLC 0.3.3 is installed on a console and its EX chapter 10 plays |
-| Japanese-voice edition | booted in Azahar on 13 September 2026; **confirmed on a New 3DS XL on 14 September 2026** by the player who asked for it; rebuilt alongside every base update through 1.0.15 with the same line-break fix; 1.1.0 did not touch it, so it stayed at 1.0.15 / DLC 0.2.8; 1.1.1's text and art fixes aren't voice files, so it moved to 1.1.1 / DLC 0.2.10; 1.1.2's redrawn pictures aren't either, so it moved with the English-voice build to 1.1.2 / DLC 0.2.11; 1.1.3's pictures aren't voice files either, so it moves to 1.1.3 / DLC 0.2.11, and then to DLC 0.3.3 with the trimmed contents and re-broken lines; none of those four builds of this edition has been booted, in Azahar or on a console (the 1.1.2 and 1.1.3 emulator passes were on the English-voice edition only). 1.1.8 / DLC 0.3.4: built and compared file by file the same way, not started in the emulator or on a console yet |
+| Japanese-voice edition | booted in Azahar on 13 September 2026; **confirmed on a New 3DS XL on 14 September 2026** by the player who asked for it; rebuilt alongside every base update through 1.0.15 with the same line-break fix; 1.1.0 did not touch it, so it stayed at 1.0.15 / DLC 0.2.8; 1.1.1's text and art fixes aren't voice files, so it moved to 1.1.1 / DLC 0.2.10; 1.1.2's redrawn pictures aren't either, so it moved with the English-voice build to 1.1.2 / DLC 0.2.11; 1.1.3's pictures aren't voice files either, so it moves to 1.1.3 / DLC 0.2.11, and then to DLC 0.3.3 with the trimmed contents and re-broken lines; none of those four builds of this edition has been booted, in Azahar or on a console (the 1.1.2 and 1.1.3 emulator passes were on the English-voice edition only). 1.1.8 / DLC 0.3.4: built and compared file by file the same way, not started. 1.1.9: started in Azahar on 26 December 2026; the title screen, main menu, Solo Arcade and Challenge menus looked right, the voices were not listened to, and it hasn't been on a console yet |
 | File verification | every file is verified byte-for-byte on the way in and back out of the CIA, and all the writers reproduce the game's own files byte-identically |
 
 Full build-by-build history, including every measurement behind these updates, is kept in

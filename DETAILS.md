@@ -12,7 +12,7 @@ The full table of what changed and what stayed Japanese, by screen and system.
 | Text | 1,411 base strings and 875 DLC strings. Sega's Steam text where it exists; 392 lines written for the 3DS-only screens (Chapter 0 prologue, Club, SpotPass, errors, shop). 1.1.1 replaced 367 base lines that had still carried the earlier fan translation's wording, typos and wrong numbers included, with Sega's own text for the same lines, rewrapped for the 3DS bubble; 2 bubbles grew a line taller to hold the result. Booted in
 Azahar on 28 September 2026: the opening story scene played with the new text, the first
 line confirmed against the game data and the screen captures showing the lines after it;
-the remaining rewritten lines have not been seen running yet. |
+most of the remaining rewritten lines have not been seen running yet. |
 | In-battle, select and title-call voices | 24 Japanese character banks replaced from Steam's English recordings, matched by the Japanese takes' durations (zero error); the other 13 banks, already English from the earlier fan translation, are re-imported from Steam too, so all 37 battle banks are this project's own encode at Sega's sample rate (`import_fan_banks.py`). Re-levelled for 1.1.0 by `voice_relevel3.py`, one encode per wave from Steam's recording: 1,626 of 1,641 waves re-levelled, 15 kept the 1.0.15 bytes; battle waves within 1 LU of the Japanese take went from 772 to 998 of 1,519, more than 2 LU under from 311 to 59. Unchanged this build. |
 | DLC story voices | 763 of 763 clips as of DLC 0.3.4 (20 of them were one line out of step until then, and three were still Japanese). Re-levelled for 1.1.0 by the same tool: 755 of 760 re-levelled, 5 kept the 0.2.8 bytes; within 1 LU of the Japanese take went from 479 to 538 of 760. |
 | Base game story (Adventure) voices | 2,320 of 2,321 MZV streams re-imported from Steam's recording for 1.1.0 (`import_story_voices.py` with `voice_relevel3.py`), each aimed at the Japanese stream's loudness; the English-only MZV_07_01_1_039 has no Japanese take or matching Steam row and keeps its shipped audio. 1.1.1 re-levels the same 2,320 streams a second time, gentler: lines louder than the Japanese take come down to it, and lines quieter rise toward it only as far as a 2% limiting cap allows, so nothing squashes; 1,145 files changed from the 1.1.0 bytes, 1,175 stayed byte-identical; raised lines land at
@@ -36,11 +36,11 @@ sign and icon were confirmed on screen in Azahar on 28 September 2026; the Broad
 badges are still checked only as rendered images. |
 | HOME menu banner | Sega's official English "PuyoPuyo" logo swapped into the shared texture in place of the Japanese one, keeping Sega's TETRIS art untouched; this is in a locally built CIA only, since LayeredFS cannot change a banner |
 
-Still not right in 1.1.3: a few labels are wider than the box the original art had for them,
+Still not right: a few labels are wider than the box the original art had for them,
 some of the small grids use condensed lettering to fit, four small rank-suffix pictures (the
 Japanese mark that follows a rank number) on two replay and league screens are still Japanese,
 and the right-hand column on the tournament screens is text the game builds itself and may
-read oddly. Ten other pictures still show Japanese, mostly small tile previews I did not redraw: one picture holding six tile previews (league standings, stats, game settings, the EX chapter 8 tile, a replay tile and club info), three Solo Arcade tile pictures (their mode, level and counter labels), two rule-settings pictures (Classic, Wins, Margin Time and similar labels; I have not confirmed either is shown in the game), the vertical club sign-up label, the "this league's results" text at the top right of one result screen, and two Puzzle League emblem pictures (faint laurels, and a dark emblem I could not read).
+read oddly. Six other pictures still show Japanese. One picture holds six small previews from the online menus (league standings, stats, game settings, the EX chapter 8 tile, a replay tile and club info). The others are two rule-settings pictures (Classic, Wins, Margin Time and similar labels; I have not confirmed either is shown in the game), the vertical club sign-up label, and two Puzzle League emblem pictures (faint laurels, and a dark emblem I could not read).
 
 Still Japanese on purpose, added in 1.1.1: a faint Puzzle League medal crest (Sega's
 English version read worse once fitted here), the Slot rule's "N more Puyo" counter, and a

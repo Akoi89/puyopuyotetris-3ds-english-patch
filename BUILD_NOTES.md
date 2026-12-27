@@ -4,20 +4,41 @@ This is the full technical record of every build. RELEASE_NOTES.md is now
 written for players and kept short; everything that used to live there,
 including every figure and measurement, stays here in full.
 
-The completed English patch. This release tag is v1.0.0; the assets on it are replaced in place with each build, and the current one is **1.1.8** with DLC 0.3.4 (see below). **Booted on a New 3DS** on 6 September 2026 (install, HOME menu, title and main menu; 1.0.11 fixes the misaligned error dialogs that run found; 1.0.12 changes eight textures and was checked in Azahar; 1.0.13 fixes the EX chapter line breaks and the Party-mode Time Up graphic; 1.0.14 raises two base-game speech bubbles; 1.0.15 re-breaks the base-game Adventure dialogue so no line runs past the bubble edge; 1.1.0 re-levels quiet battle and DLC voices and re-imports the base game's story voices; 1.1.1 puts Sega's text on lines that still carried the earlier fan translation's wording, re-levels the story voices a second time, and adds Steam's art for the mission "New!" tag, the Broadcast Station screens and the DLC shop; 1.1.3 redraws the Tetris combo bar, the replay hint strip and the school gate sign; 1.1.2 redraws 111 pictures from Sega's original Japanese art and has been checked on an emulator only (Azahar, English-voice edition; see the 1.1.2 section below); 1.1.1 was booted in Azahar on 28 September 2026 with the DLC installed, where the title screen, the DLC stage's new shop sign, and the mission screen's "New!" tag and opening story text all showed correctly, but the re-levelled voices, the Broadcast Station art, the Japanese-voice edition and a real console are not yet confirmed). DLC 0.3.3 trims the DLC to the 57 contents that carry anything and re-breaks 27 lines in EX chapters 8 to 10; the 0.3.3 files hadn't been booted at release, and a player has since installed them and played EX chapter 10 (see the DLC 0.3.3 section). Every file is verified byte-for-byte; base and DLC were tested in Azahar. See TESTING.md, and report problems in [issue #1](../../issues/1).
+The completed English patch. This release tag is v1.0.0; the assets on it are replaced in place with each build, and the current one is **1.1.9** with DLC 0.3.4 (see below). **Booted on a New 3DS** on 6 September 2026 (install, HOME menu, title and main menu; 1.0.11 fixes the misaligned error dialogs that run found; 1.0.12 changes eight textures and was checked in Azahar; 1.0.13 fixes the EX chapter line breaks and the Party-mode Time Up graphic; 1.0.14 raises two base-game speech bubbles; 1.0.15 re-breaks the base-game Adventure dialogue so no line runs past the bubble edge; 1.1.0 re-levels quiet battle and DLC voices and re-imports the base game's story voices; 1.1.1 puts Sega's text on lines that still carried the earlier fan translation's wording, re-levels the story voices a second time, and adds Steam's art for the mission "New!" tag, the Broadcast Station screens and the DLC shop; 1.1.3 redraws the Tetris combo bar, the replay hint strip and the school gate sign; 1.1.2 redraws 111 pictures from Sega's original Japanese art and has been checked on an emulator only (Azahar, English-voice edition; see the 1.1.2 section below); 1.1.1 was booted in Azahar on 28 September 2026 with the DLC installed, where the title screen, the DLC stage's new shop sign, and the mission screen's "New!" tag and opening story text all showed correctly, but the re-levelled voices, the Broadcast Station art, the Japanese-voice edition and a real console are not yet confirmed). DLC 0.3.3 trims the DLC to the 57 contents that carry anything and re-breaks 27 lines in EX chapters 8 to 10; the 0.3.3 files hadn't been booted at release, and a player has since installed them and played EX chapter 10 (see the DLC 0.3.3 section). Every file is verified byte-for-byte; base and DLC were tested in Azahar. See TESTING.md, and report problems in [issue #1](../../issues/1).
 
-- **Base game** (~99% of displayed text, all 37 characters' in-battle voices, the online UI textures, the HOME menu banner): build it from your own dump with `tools/build_cia.py`, or use **`PuyoPuyoTetris-LayeredFS.zip`** on Luma3DS. Title screen reads **ENG 1.1.8**; the built CIA reports 1.1.8.
+- **Base game** (~99% of displayed text, all 37 characters' in-battle voices, the online UI textures, the HOME menu banner): build it from your own dump with `tools/build_cia.py`, or use **`PuyoPuyoTetris-LayeredFS.zip`** on Luma3DS. Title screen reads **ENG 1.1.9**; the built CIA reports 1.1.9.
 - **`PuyoPuyoTetris-DLC-patched.cia`**: three story chapters, text and voices (763 of 763 clips as of 0.3.4), 33 shop icons and the three EX chapter plates, plus the DLC stage's shop sign and stage icon (0.2.10) and six redrawn chapter title strip pictures (0.2.11), then trimmed to the 57 contents that carry anything, with a smaller Suzuran Jr. High 4 name and 27 re-broken EX chapter lines (0.3.3). 0.3.4 is 98,583,424 bytes. TMD 0.3.4.
-- **`PuyoPuyoTetris-Base-xdelta.zip`**: the base game as an xdelta3 patch (168,831,322 bytes) for your own DECRYPTED dump (Batch CIA 3DS Decryptor turns a base game dump into a decrypted .cci; that .cci is the source). Dump the title in GodMode9 with "Build CIA (legit)" and decrypt it on the PC; GodMode9's own decrypt gives a file of the right size that the patch refuses. It builds the full English CIA including the English HOME menu banner, which LayeredFS cannot change. The README inside has the hashes and the command.
+- **`PuyoPuyoTetris-Base-xdelta.zip`**: the base game as an xdelta3 patch (168,872,182 bytes) for your own DECRYPTED dump (Batch CIA 3DS Decryptor turns a base game dump into a decrypted .cci; that .cci is the source). Dump the title in GodMode9 with "Build CIA (legit)" and decrypt it on the PC; GodMode9's own decrypt gives a file of the right size that the patch refuses. It builds the full English CIA including the English HOME menu banner, which LayeredFS cannot change. The README inside has the hashes and the command.
 - **`PuyoPuyoTetris-DLC-xdelta.zip`**: the same DLC as an xdelta3 patch for people who would rather build it from their own dump. From 0.3.4 it starts from your encrypted dump: `ctrtool.exe` takes the parts out, they're joined into one file, and the patch applies to that. The README inside has the steps and the hashes. The result is byte for byte the released DLC CIA.
 - Install order: Japanese base, patched base (or LayeredFS), Japanese v1.2.0 update (code only), this DLC.
-- **Japanese-voice edition** (added 11 September 2026, asked for in [issue #2](../../issues/2)): the same English text and textures with every voice left as Sega's Japanese. A base xdelta zip, a LayeredFS zip and a DLC CIA. Same title ID as the English-voice build; from 1.1.1 it carries the same ENG stamp as the English-voice build (**ENG 1.1.8** now), since 1.1.1's, 1.1.2's and 1.1.3's fixes are text and art, not voice files, and this edition is rebuilt for them. Install one edition or the other, not both. Details in the section below.
+- **Japanese-voice edition** (added 11 September 2026, asked for in [issue #2](../../issues/2)): the same English text and textures with every voice left as Sega's Japanese. A zip with the base and DLC xdelta patches, a LayeredFS zip and a DLC CIA. Same title ID as the English-voice build; from 1.1.1 it carries the same ENG stamp as the English-voice build (**ENG 1.1.9** now), since 1.1.1's, 1.1.2's and 1.1.3's fixes are text and art, not voice files, and this edition is rebuilt for them. Install one edition or the other, not both. Details in the section below.
 
 **Withdrawn the same day: an "update title" CIA.** It packaged the English data inside Sega's v1.2.0 update. Puyo Puyo Tetris's code only ever opens the base game's RomFS (path type 0) and never asks for an update RomFS (type 5), so the console and Azahar keep reading Sega's Japanese files no matter what the update carries. It did nothing. If you downloaded it, delete it and install the official update instead.
 
-The Japanese base game is not distributed here. 1.0.1 folded in a second-opinion review of the hand-written text; 1.1.8 with DLC 0.3.4 (below) is the current build.
+The Japanese base game is not distributed here. 1.0.1 folded in a second-opinion review of the hand-written text; 1.1.9 with DLC 0.3.4 (below) is the current build.
 
 ---
+
+## 1.1.9
+
+Both editions, base only. The DLC stays at 0.3.4 and the program file (ExeFS) is unchanged. The base patch needs redoing.
+
+The program itself writes the star goals on the Adventure mission card and the top line of the Stats screen, with
+Japanese characters in them. The English fonts didn't have those characters, and the game draws a missing one as
+nothing. setup_F1 now has the seven characters the goals use, and their pictures read "pts" and "Level" between them;
+the three that mean "or more" and "within" are blank on purpose. Time goals read right before and still do. mydata_F0
+has the two from the Stats line, drawn as "Wins" and "Played", which are Sega's own words for them. "Ready?" (puyo2P) and "Game Type" and "Win Condition" on the Adventure map (adv_menue) use Sega's lettering from the PC
+release, with the layout adjusted to fit. adv_popup says "Act 2" instead of "Chapter 2". "to Clear" on Tetris mission targets
+(toko) lost a stray mark at its left edge.
+
+Four textures were redrawn in English: the preview pictures of the Solo Arcade tiles (hitoride05), the Challenge tiles
+(tokoton05_s) and the Multiplayer Arcade tiles (minnade05_s), and the "this league's results" heading on one Puzzle League results
+screen (result_04a), which now has Sega's own "You" and "League Results" lettering from the PC release. That makes ten
+files. The eleventh is the title picture with the version stamp, and no other game file differs from 1.1.8.
+
+Both editions start in Azahar. In the English-voice one I looked at the mission card, the Stats line, "Ready?", the map
+labels and the Solo Arcade and Challenge previews. I haven't seen the "Act 2" pop-up, "to Clear", the Multiplayer Arcade
+menu itself or the Puzzle League heading. TESTING.md has the details.
 
 ## 1.1.8 / DLC 0.3.4
 
@@ -263,7 +284,7 @@ on a live screen. Captures: work\_rig112b. Not run on a real console.
 and some of the small grids use condensed lettering to fit; four small rank-suffix pictures
 (the Japanese mark that follows a rank number) on two replay and league screens are still
 Japanese; and the right-hand column on the tournament screens is text the game builds itself
-and may read oddly; and eleven other untouched pictures still show Japanese (work\_leftover112\CANDIDATES.md items 1 to 11; item 12 is the logo, a brand mark, left alone): the six tile previews in menu\nettop.narc (nettop08), the Solo Arcade tile pictures tokoton05_s, hitoride05 and minnade05_s (HUD labels), the two rule-settings pictures gamesetting01 and gamesetting02 in ingame_common.narc (use on screen unconfirmed), clubentry02 (vertical club sign-up label), the replay speed hint strip in replay.narc, result_04a (the "this league's results" text, top right), and standby_puzzleleague05 (faint laurel emblems) and standby_puzzleleague00 (a dark emblem, text not legible, not verified).
+and may read oddly; and eleven other untouched pictures still show Japanese (work\_leftover112\CANDIDATES.md items 1 to 11; item 12 is the logo, a brand mark, left alone): the six tile previews in menu\nettop.narc (nettop08), the Solo Arcade tile pictures tokoton05_s, hitoride05 and minnade05_s (HUD labels), the two rule-settings pictures gamesetting01 and gamesetting02 in ingame_common.narc (use on screen unconfirmed), clubentry02 (vertical club sign-up label), the replay speed hint strip in replay.narc, result_04a (the "this league's results" text, top right), and standby_puzzleleague05 (faint laurel emblems) and standby_puzzleleague00 (a dark emblem, text not legible, not verified). tokoton05_s, hitoride05, minnade05_s and result_04a were redrawn in 1.1.9.
 
 **Both editions.** The Japanese-voice edition is rebuilt with the same picture overlay and
 stays at the same version number as the English-voice build: **ENG 1.1.2 / DLC 0.2.11**.
@@ -350,7 +371,7 @@ the Broadcast Station badges (online-only, so far checked only as rendered image
 Japanese-voice edition (same files verified byte for byte identical, but not run), and a real
 console.
 
-## Japanese-voice edition (first released 11 September 2026 for 1.0.12, now 1.1.8 / DLC 0.3.4)
+## Japanese-voice edition (first released 11 September 2026 for 1.0.12, now 1.1.9 / DLC 0.3.4)
 
 Asked for in issue #2: the English text without the English voices. This is
 the 1.0.12 build taken apart and put back together with its `sound` folder

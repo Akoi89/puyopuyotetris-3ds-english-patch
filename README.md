@@ -25,7 +25,7 @@ rebuild that step yourself from what's published here. The same goes for the scr
 that staged and checked 1.1.2's and 1.1.3's redrawn pictures, which aren't in `tools/` either. Where
 something has not been verified, TESTING.md says so.
 
-**[Download the current build from Releases](../../releases/latest)** (build 1.1.8, DLC
+**[Download the current build from Releases](../../releases/latest)** (build 1.1.9, DLC
 0.3.4). What changed in each build is in [RELEASE_NOTES.md](RELEASE_NOTES.md). Also listed
 on [romhacking.net](https://www.romhacking.net/translations/7714/).
 
@@ -37,7 +37,9 @@ on [romhacking.net](https://www.romhacking.net/translations/7714/).
 >
 > **I haven't heard back yet on these**, so a report on any of them helps:
 >
-> - 1.1.8 and DLC 0.3.4, which are new: the English voices in EX chapter 9, the new story lines in EX chapters 8 to 10,
+> - 1.1.9, which is new: the units on the Adventure mission card, the wins line on the Stats screen, "Ready?" at the start of a
+>   match, and the preview pictures on the Solo and Multiplayer Arcade tiles
+> - 1.1.8 and DLC 0.3.4, which came out just before it: the English voices in EX chapter 9, the new story lines in EX chapters 8 to 10,
 >   the lessons, and the pictures that were cleaned up (I've seen some of these in an emulator)
 > - the story after stage 4-1, and EX chapters 8 and 9
 > - the Japanese-voice DLC
@@ -63,13 +65,13 @@ on [romhacking.net](https://www.romhacking.net/translations/7714/).
 | | |
 |---|---|
 | Japanese *Puyo Puyo Tetris* (3DS) | your own copy |
-| **Patched base game** | `PuyoPuyoTetris-Base-xdelta.zip` (xdelta3 patch for your own decrypted dump; the only route to the English HOME menu banner), or built from your dump with `tools/build_cia.py`, or `PuyoPuyoTetris-LayeredFS.zip` on a Luma3DS card (copy the `luma` folder inside it to the root of the SD card) |
+| **Patched base game** | `PuyoPuyoTetris-Base-xdelta.zip` (xdelta3 patch for your own decrypted dump; patching is the only route to the English HOME menu banner), or built from your dump with `tools/build_cia.py`, or `PuyoPuyoTetris-LayeredFS.zip` on a Luma3DS card (copy the `luma` folder inside it to the root of the SD card) |
 | The Japanese v1.2.0 update | code only; installs over the patched base safely |
 | **The DLC** | `PuyoPuyoTetris-DLC-patched.cia`, or `PuyoPuyoTetris-DLC-xdelta.zip` for your own DLC dump, which produces the same file (the steps are in its readme). If an older DLC is installed, install this one over it. **Install it with FBI**; the ordinary Custom Install fails on it (see below). |
-| **Japanese-voice edition** (optional) | the same English text with every voice left as Sega's Japanese: a base xdelta patch, a LayeredFS zip, and a DLC CIA, all at 1.1.8 / DLC 0.3.4 as of this build. Install one edition or the other, not both |
+| **Japanese-voice edition** (optional) | the same English text with every voice left as Sega's Japanese: a zip with the base and DLC xdelta patches, a LayeredFS zip, and a DLC CIA, all at 1.1.9 / DLC 0.3.4 as of this build. Install one edition or the other, not both |
 
 Install order is base, then Japanese update, then DLC. The title screen reads **ENG
-1.1.8** on both editions. The HOME menu jingle, not the version stamp, is what tells the two
+1.1.9** on both editions. The HOME menu jingle, not the version stamp, is what tells the two
 editions apart.
 
 > **Install the DLC with FBI.** The ordinary Custom Install can't install this DLC and lists it as
@@ -113,14 +115,14 @@ These are the current files on the v1.0.0 tag; the tag's files are replaced in p
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `PuyoPuyoTetris-Base-xdelta.zip` | 169,017,041 | `68a32d44a41b899c6bf3dbdb0aeb402e8c80ed98cea24af569d4ec88a076e5d7` |
+| `PuyoPuyoTetris-Base-xdelta.zip` | 169,059,189 | `e5cfabf7d871bd0f278d0facade9ba2d7e913f1da663ffe443ba0ec8591540fe` |
 | `PuyoPuyoTetris-DLC-JP-voices-0.3.4.cia` | 102,921,088 | `142747ea70f74a5b46b188b18394a6555ec8f079bd4f704d9d32442f54b54836` |
 | `PuyoPuyoTetris-DLC-patched.cia` | 98,583,424 | `95ff9533b938d7bd6f770cd82d431abab297a6265340042b7b7b9d57d2576634` |
-| `PuyoPuyoTetris-DLC-xdelta.zip` | 33,998,456 | `6b08ff25ba12c11a91d42f747f0fdafa878395fc9eb3641e49e5dfe2b75b0609` |
-| `PuyoPuyoTetris-JP-voices-LayeredFS.zip` | 21,838,782 | `a606f2a77224bba673ee07aca07b8af1668977d6aa4eebcc2328879376529325` |
-| `PuyoPuyoTetris-JP-voices-xdelta-patches-1.1.8.zip` | 11,592,160 | `78a32f25838e824ba9bfa3760414eab39cfadc8bf0095d25025d5c2f6c3db4ed` |
-| `PuyoPuyoTetris-LayeredFS.zip` | 184,408,437 | `f0b15d3fb99c801e8a45f84fe34805f9f3f039ec5697f1887c121c7e622052bd` |
-| `PuyoPuyoTetris-xdelta-patches-1.1.8.zip` | 202,862,872 | `920501d554b1f859df67b1e5b244e5a6bdc4b31e8112f9ac4f194c0ad38a9e12` |
+| `PuyoPuyoTetris-DLC-xdelta.zip` | 33,998,520 | `2b7f5b9a453cf96c8e14da289addfe0d975fa23e520719f937bfef09b8676886` |
+| `PuyoPuyoTetris-JP-voices-LayeredFS.zip` | 21,819,088 | `a55e86d6d228ab14a76e7558a4f400f04d289036d1ff434cc5ac497167eaaf4b` |
+| `PuyoPuyoTetris-JP-voices-xdelta-patches-1.1.9.zip` | 11,641,931 | `9657abc999c37dc7b945d76e5ecaacfc3ff022abb9b27fd080efc065ed980232` |
+| `PuyoPuyoTetris-LayeredFS.zip` | 184,388,718 | `b1aa7a4651cbe8b1604387a982bc88bbce237a2d79d2777d51035f7eddcb30ef` |
+| `PuyoPuyoTetris-xdelta-patches-1.1.9.zip` | 202,904,954 | `e9e970b1cc37d31db02d4d98040e1a9582cb68ecf78913abffbf74f490512b2d` |
 
 LayeredFS zips from before 28 October 2026 were missing about 120 files (the character name plates, the save and replay screens and a lot of text), so a game running from them showed a mix of English and Japanese. If you used one before that date, download it again.
 
