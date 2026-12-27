@@ -132,6 +132,11 @@ LayeredFS zips from before 28 October 2026 were missing about 120 files (the cha
 English (`tr_batch*.json`, `tr_extra.json`, `labels_en_p*.json`). Fix a line there and
 rebuild. What each tool does is in [DETAILS.md](DETAILS.md).
 
+For the optional English HOME Menu logo correction, see the
+[banner geometry fix guide](tools/banner_geometry.md). Apply the English base-game patch
+first, then run the banner fix on the resulting decrypted base CIA. LayeredFS alone
+cannot change the HOME Menu banner.
+
 The tooling was written with LLM assistance (Claude, through Claude Code). Nothing
 generated ships in the patch: the text and voices are Sega's own files out of the Steam
 release, apart from the 392 lines written by hand for screens that don't exist on PC, and
