@@ -9,7 +9,7 @@ files. The CIA and NCCH writers in tools/ are taken from the TGAA 3DS patch
 (Akoi89/tgaa-3ds-english-patch), itself GPL-3.0-or-later, so the same terms
 carry forward.
 
-It does not and cannot cover Sega's content, which is not ours to license.
+It does not and cannot cover Sega's content, which isn't mine to license.
 
 Nothing here grants any rights to:
 
@@ -37,9 +37,9 @@ What the releases do not contain
     read from a legitimately purchased Steam copy on the author's machine and
     are present in the releases only as they were carried into the 3DS files.
 
-The earlier fan translation this builds on is the work of its own authors;
-the Adventure story text and the character-select textures in these builds
-are theirs, unchanged.
+The earlier fan translation this builds on is the work of its own authors.
+Whatever is still theirs in these builds remains theirs. Much of the text
+and many of the pictures have since been replaced with Sega's own or redone.
 
 Character names, mode names and other terminology follow Sega's official
 English localisation wherever it exists.
