@@ -37,14 +37,14 @@ If you're updating and no longer have the original `.cci`, back up your save wit
 
 ## Patching the game
 
-You need the decrypted `.cci` and `PuyoPuyoTetris-Base-xdelta.zip` from the [release page](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest). The zip has the patch and `xdelta3.exe` in it. `PuyoPuyoTetris-xdelta-patches-1.1.9.zip` works too: it holds the same patch plus the one for the DLC.
+You need the decrypted `.cci` and `PuyoPuyoTetris-Base-xdelta.zip` from the [release page](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest). The zip has the patch and `xdelta3.exe` in it. `PuyoPuyoTetris-xdelta-patches-1.1.10.zip` works too: it holds the same patch plus the one for the DLC.
 
 1. Extract the zip to a new folder on your PC, put the `.cci` in it and rename that to `game.cci`. If Windows hides file extensions, type only `game`.
 2. Open the folder in File Explorer, click the address bar, type `cmd` and press Enter. A black Command Prompt window opens. Use that one, not PowerShell.
 3. Run this:
 
    ```bat
-   xdelta3.exe -d -s game.cci PuyoPuyoTetris-EN-voices-1.1.9.xdelta PuyoPuyoTetris-EN-voices-1.1.9.cia
+   xdelta3.exe -d -s game.cci PuyoPuyoTetris-EN-voices-1.1.10.xdelta PuyoPuyoTetris-EN-voices-1.1.10.cia
    ```
 
    It prints nothing when it works. If the source is wrong, it stops with an error.
@@ -52,13 +52,13 @@ You need the decrypted `.cci` and `PuyoPuyoTetris-Base-xdelta.zip` from the [rel
 4. Check the result:
 
    ```bat
-   certutil -hashfile PuyoPuyoTetris-EN-voices-1.1.9.cia SHA256
+   certutil -hashfile PuyoPuyoTetris-EN-voices-1.1.10.cia SHA256
    ```
 
    It has to be this one, and the file has to be 514,511,936 bytes:
 
    ```
-   4117360e5e70b22f298a94f017d9a6d6d620bdfedee8dc63cd9a1f9033303990
+   041d76cd84a009d89a7036ffc9ab260e5389e3148a03112b6c52e649cafc8653
    ```
 
 If it isn't, don't install the file. See [More fixes](#more-fixes).
@@ -73,7 +73,7 @@ The order matters:
 
 Use FBI for the DLC. The ordinary Custom Install can't install it and lists it as Failed. The file isn't damaged: it leaves out the empty parts of Sega's DLC, which is why the game starts faster with it, and Custom Install doesn't make all the folders the remaining parts need. [Version 2.1-fork4 of my fork](https://github.com/Akoi89/custom-install/releases/tag/v2.1-fork4) or later installs it.
 
-The title screen should say **ENG 1.1.9**. The console lists the game as version 1.1.9 and the DLC as 0.3.4.
+The title screen should say **ENG 1.1.10**. The console lists the game as version 1.1.10 and the DLC as 0.3.4.
 
 If you have a file called `PuyoPuyoTetris-Update-patched.cia`, don't use it. It was up for a few hours in September 2026 and did nothing, because the game never reads its files from an update. Uninstall it and put Sega's update back.
 
@@ -120,18 +120,18 @@ DLC patch files from before 0.3.4 couldn't work by following their readme. That 
 This edition has the same English text and pictures, with every voice left in Japanese. It has the same title ID and the same version on the title screen as the English-voice one, so install one or the other. To tell them apart, listen to the HOME menu: this edition has Sega's Japanese voice there.
 
 1. Get a decrypted `.cci` of the game, as in [Getting the right dump](#getting-the-right-dump).
-2. Download `PuyoPuyoTetris-JP-voices-xdelta-patches-1.1.9.zip` and extract it to a new folder, with the `.cci` renamed to `game.cci`.
+2. Download `PuyoPuyoTetris-JP-voices-xdelta-patches-1.1.10.zip` and extract it to a new folder, with the `.cci` renamed to `game.cci`.
 3. Patch the game in a Command Prompt:
 
    ```bat
-   xdelta3.exe -d -s game.cci PuyoPuyoTetris-JP-voices-1.1.9.xdelta PuyoPuyoTetris-JP-voices-1.1.9.cia
-   certutil -hashfile PuyoPuyoTetris-JP-voices-1.1.9.cia SHA256
+   xdelta3.exe -d -s game.cci PuyoPuyoTetris-JP-voices-1.1.10.xdelta PuyoPuyoTetris-JP-voices-1.1.10.cia
+   certutil -hashfile PuyoPuyoTetris-JP-voices-1.1.10.cia SHA256
    ```
 
    The result has to be 490,886,208 bytes with this hash:
 
    ```
-   c13baaca8f6e67da57926b9988fef15f5ac09535f7d501e065885cf0c008a00c
+   42ac9772312c29b430a72ec8e31ad9714b0c0c97616a31c6c2b5326031146c7c
    ```
 
 4. [Install](#installing) it in the same order, with `PuyoPuyoTetris-DLC-JP-voices-0.3.4.cia` as the DLC.
@@ -156,7 +156,7 @@ This way skips dumping, decrypting and patching. Luma3DS loads the English files
 3. Download `PuyoPuyoTetris-LayeredFS.zip` from the [release page](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest) and extract it. For Japanese voices it's `PuyoPuyoTetris-JP-voices-LayeredFS.zip`.
 4. Copy its `luma` folder to the root of your SD card, merging it with the `luma` folder that's already there. **Don't replace that folder.** It holds your other Luma files. You should end up with `luma/titles/0004000000101200/romfs` and a lot of folders inside it.
 5. Install the DLC with FBI, as in [Installing](#installing). A Luma folder can't change DLC.
-6. Start the game. The title screen should say **ENG 1.1.9**.
+6. Start the game. The title screen should say **ENG 1.1.10**.
 
 To update, or to switch between English and Japanese voices, delete the `romfs` folder inside `luma/titles/0004000000101200` first and then copy the new one in. If you only merge them, old files stay behind. To go back to the original game, just delete it. Your saves aren't touched either way.
 
@@ -167,7 +167,7 @@ To update, or to switch between English and Japanese voices, delete the `romfs` 
 - **The DLC patch is refused:** check the hash of `dlc-joined.bin` first. If you ran the decryptor on the DLC, start again from the encrypted dump.
 - **"xdelta3.exe is not recognized":** the window isn't open in the folder that has the files, or you're in PowerShell. Open it from the address bar with `cmd`.
 - **The decryptor gave me no `.cci`:** check that you dumped the game itself, title ID `0004000000101200`, and not the update or the DLC.
-- **The title screen doesn't say ENG 1.1.9:** check that the install finished, and remove any `luma/titles/0004000000101200` folder, since its files load over the patched ones.
+- **The title screen doesn't say ENG 1.1.10:** check that the install finished, and remove any `luma/titles/0004000000101200` folder, since its files load over the patched ones.
 - **The Luma folder does nothing:** check that Enable game patching is on, and that the folder is spelled exactly `luma/titles/0004000000101200/romfs`.
 - **A mix of English and Japanese with the Luma folder:** zips from before 28 October 2026 were missing about 120 files. Download it again.
 - **The DLC crashes Azahar:** it doesn't work in that emulator. Installing it crashed the one version I tried, and with the files put in by hand the game stopped when I switched to the EX chapters. Sega's own DLC is fine there.

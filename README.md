@@ -2,10 +2,10 @@
 
 Sega's official English text and voices from the Steam release of *Puyo Puyo Tetris*, carried onto the Japanese 3DS version, DLC included. The 3DS game never came out in English. You need your own copy of the game.
 
-### [⬇ Download 1.1.9](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest)
+### [⬇ Download 1.1.10](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest)
 
 <p>
-  <img src="images/title.png" width="400" alt="The Puyo Puyo Tetris title screen with ENG 1.1.9 on the pink strip under the logo">
+  <img src="images/title.png" width="400" alt="The Puyo Puyo Tetris title screen with ENG 1.1.10 on the pink strip under the logo">
   <img src="images/match.png" width="400" alt="A Tetris against Puyo Puyo match in progress">
 </p>
 
@@ -23,7 +23,7 @@ Sega's official English text and voices from the Steam release of *Puyo Puyo Tet
 
 It isn't a new translation. The text made for this patch is for screens the PC version doesn't have, such as the prologue, the online clubs and the error messages, and for many of the labels drawn into pictures.
 
-New in 1.1.9: the goals on the Adventure mission card and the wins line on the Stats screen have their missing words back, "Ready?" is drawn properly, and more small pictures are in English. The [release notes](RELEASE_NOTES.md) have the full list.
+New in 1.1.10: the white cloud around "PuyoPuyo" in the HOME menu logo is gone. 1.1.9 filled in missing words on the Adventure mission card and the Stats screen, redrew "Ready?" and put more small pictures in English. The [release notes](RELEASE_NOTES.md) have the full list.
 
 ## What you need
 
@@ -47,23 +47,23 @@ Already playing an older version? Read [Updating](#updating-from-an-older-versio
 5. Extract the zip to another new folder, put the `-decrypted.cci` in it and rename that to `game.cci`. If Windows hides file extensions, type only `game`. Open the folder in File Explorer, click the address bar, type `cmd` and press Enter. In the black window, run this. It prints nothing when it works.
 
    ```bat
-   xdelta3.exe -d -s game.cci PuyoPuyoTetris-EN-voices-1.1.9.xdelta PuyoPuyoTetris-EN-voices-1.1.9.cia
+   xdelta3.exe -d -s game.cci PuyoPuyoTetris-EN-voices-1.1.10.xdelta PuyoPuyoTetris-EN-voices-1.1.10.cia
    ```
 
-6. Check the new file in the same window. The line of letters and numbers has to be `4117360e5e70b22f298a94f017d9a6d6d620bdfedee8dc63cd9a1f9033303990`. If it isn't, don't install the file, and see [More fixes](INSTALL.md#more-fixes).
+6. Check the new file in the same window. The line of letters and numbers has to be `041d76cd84a009d89a7036ffc9ab260e5389e3148a03112b6c52e649cafc8653`. If it isn't, don't install the file, and see [More fixes](INSTALL.md#more-fixes).
 
    ```bat
-   certutil -hashfile PuyoPuyoTetris-EN-voices-1.1.9.cia SHA256
+   certutil -hashfile PuyoPuyoTetris-EN-voices-1.1.10.cia SHA256
    ```
 
-7. Copy `PuyoPuyoTetris-EN-voices-1.1.9.cia` and `PuyoPuyoTetris-DLC-patched.cia` anywhere on your SD card. If you have a folder called `luma/titles/0004000000101200` on the card, delete or rename it, because its files would hide the patch. Put the card back in the 3DS.
+7. Copy `PuyoPuyoTetris-EN-voices-1.1.10.cia` and `PuyoPuyoTetris-DLC-patched.cia` anywhere on your SD card. If you have a folder called `luma/titles/0004000000101200` on the card, delete or rename it, because its files would hide the patch. Put the card back in the 3DS.
 8. Open FBI, choose SD, press A on the patched game and pick **Install CIA**. It goes on top of the Japanese one, so don't delete that, and your save carries over. If you don't have Sega's v1.2.0 update yet, install that next. Then install the DLC the same way. **Use FBI for the DLC**, because the ordinary Custom Install fails on it.
-9. Start the game. The pink strip under the logo should say **ENG 1.1.9**.
+9. Start the game. The pink strip under the logo should say **ENG 1.1.10**.
 
 ## If something goes wrong
 
 - **"Target window checksum mismatch", or the patch is refused:** it's nearly always the dump, not the patch. See [Getting the right dump](INSTALL.md#getting-the-right-dump).
-- **The title screen doesn't say ENG 1.1.9:** check that the install finished and that there's no leftover Luma folder for this game.
+- **The title screen doesn't say ENG 1.1.10:** check that the install finished and that there's no leftover Luma folder for this game.
 - **The DLC shows as Failed in Custom Install:** the file is fine. Install it with FBI, or with [version 2.1-fork4 of my Custom Install fork](https://github.com/Akoi89/custom-install/releases/tag/v2.1-fork4) or later.
 - **You see a mix of English and Japanese with the Luma folder:** zips from before 28 October 2026 were missing about 120 files. Download it again.
 
@@ -95,7 +95,7 @@ The [full list](DETAILS.md#still-japanese-or-not-quite-right) is on the details 
 
 ## Testing and reports
 
-1.1.9 with English voices runs on my original 3DS with its DLC installed, though I haven't gone through every changed screen there. In the Azahar emulator, both editions start, and the changed screens I could reach in the English-voice one look right. On earlier versions, players have gone through the story as far as stage 4-1 and played some of the DLC. The rest of the story, the online screens, the current Luma folder and the current Japanese-voice edition haven't been checked on a console. [TESTING.md](TESTING.md) has the details.
+1.1.10 with English voices is installed on my original 3DS, and the new logo looks right on its HOME menu. Everything else in it is the same as 1.1.9, which runs there with the DLC installed, though I haven't gone through every changed screen. In the Azahar emulator, both editions show the logo and start. On earlier versions, players have gone through the story as far as stage 4-1 and played some of the DLC. The rest of the story, the online screens, the current Luma folder and the current Japanese-voice edition haven't been checked on a console. [TESTING.md](TESTING.md) has the details.
 
 If something looks wrong, tell me in [issue 1](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/issues/1), or open a new one. Say which screen it was. A photo helps most, and it's fine if somebody has reported it already.
 
@@ -112,21 +112,21 @@ The downloads. New versions replace these files on the same release page, so an 
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `PuyoPuyoTetris-Base-xdelta.zip` | 169,059,189 | e5cfabf7d871bd0f278d0facade9ba2d7e913f1da663ffe443ba0ec8591540fe |
+| `PuyoPuyoTetris-Base-xdelta.zip` | 169,005,142 | 9d2b9bb49d4ca46c3d52ff44f60d5e89a418e196b304e93f24c3b59adfdaae8a |
 | `PuyoPuyoTetris-DLC-patched.cia` | 98,583,424 | 95ff9533b938d7bd6f770cd82d431abab297a6265340042b7b7b9d57d2576634 |
-| `PuyoPuyoTetris-DLC-xdelta.zip` | 33,998,520 | 2b7f5b9a453cf96c8e14da289addfe0d975fa23e520719f937bfef09b8676886 |
-| `PuyoPuyoTetris-xdelta-patches-1.1.9.zip` (game and DLC patches together) | 202,904,954 | e9e970b1cc37d31db02d4d98040e1a9582cb68ecf78913abffbf74f490512b2d |
-| `PuyoPuyoTetris-LayeredFS.zip` | 184,388,718 | b1aa7a4651cbe8b1604387a982bc88bbce237a2d79d2777d51035f7eddcb30ef |
-| `PuyoPuyoTetris-JP-voices-xdelta-patches-1.1.9.zip` | 11,641,931 | 9657abc999c37dc7b945d76e5ecaacfc3ff022abb9b27fd080efc065ed980232 |
-| `PuyoPuyoTetris-JP-voices-LayeredFS.zip` | 21,819,088 | a55e86d6d228ab14a76e7558a4f400f04d289036d1ff434cc5ac497167eaaf4b |
+| `PuyoPuyoTetris-DLC-xdelta.zip` | 33,998,589 | 0c91ef2a787fb2aa61412f21c4cabe51eac6e7748161a5fe1f63e0832739f2cf |
+| `PuyoPuyoTetris-xdelta-patches-1.1.10.zip` (game and DLC patches together) | 202,850,952 | 90cea22c72feb945623d0afd3a9926a5b94b57015ca418a850edcebb36190407 |
+| `PuyoPuyoTetris-LayeredFS.zip` | 184,388,609 | e3f27bec075aba116dbcd8e5f1b85029f864fd0865fcd3496dae77996e38b08c |
+| `PuyoPuyoTetris-JP-voices-xdelta-patches-1.1.10.zip` | 11,588,091 | 6c9c0087624e28f3f0170303ea6810211aefd492a9f025f47802a5fe29124571 |
+| `PuyoPuyoTetris-JP-voices-LayeredFS.zip` | 21,818,989 | a58586288c0f94d4de6538603ce7f2c69b46ffe268b8b357f7a6195e03bf6db8 |
 | `PuyoPuyoTetris-DLC-JP-voices-0.3.4.cia` | 102,921,088 | 142747ea70f74a5b46b188b18394a6555ec8f079bd4f704d9d32442f54b54836 |
 
 The patched game you should end up with. It isn't posted anywhere, since it's a whole copy of the game; the hash lets you check yours.
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `PuyoPuyoTetris-EN-voices-1.1.9.cia` | 514,511,936 | 4117360e5e70b22f298a94f017d9a6d6d620bdfedee8dc63cd9a1f9033303990 |
-| `PuyoPuyoTetris-JP-voices-1.1.9.cia` | 490,886,208 | c13baaca8f6e67da57926b9988fef15f5ac09535f7d501e065885cf0c008a00c |
+| `PuyoPuyoTetris-EN-voices-1.1.10.cia` | 514,511,936 | 041d76cd84a009d89a7036ffc9ab260e5389e3148a03112b6c52e649cafc8653 |
+| `PuyoPuyoTetris-JP-voices-1.1.10.cia` | 490,886,208 | 42ac9772312c29b430a72ec8e31ad9714b0c0c97616a31c6c2b5326031146c7c |
 
 ## <a name="how-it-works"></a>All the documents
 
@@ -143,6 +143,8 @@ The tools are in [`tools/`](tools/) and the text made for this patch is in [`tra
 - **Sega:** the game, and the English text, voices and art from the PC version.
 - **ongo_gablogian and the original translation team,** for the Adventure story and the first English menus, which is what first made the game playable in English.
 - **Partyderp64,** whose `PPT3dsENG_0.3dx` build added English story voices to that translation. This patch started from it. Since then much of it has been replaced with Sega's own text, voices and art, or redone.
+- **SRKTiberious,** for the English logo on the HOME menu, shape and picture, made in 2019 from Sega's artwork.
+- **ok-andy,** who found what was wrong with the old logo, tracked down SRKTiberious's one, wrote the first version of the fix and tried it on a 3DS with 1.1.9.
 - xdelta3 (Joshua MacDonald), 3dstool, ctrtool, Batch CIA 3DS Decryptor, Luma3DS and Azahar. Some of the tooling comes from my [TGAA 3DS patch](https://github.com/Akoi89/tgaa-3ds-english-patch).
 
 The tooling was written with LLM assistance (Claude, through Claude Code). Most of the text and the voices come from Sega's PC version. Claude drafted about 400 lines for screens the PC version doesn't have, and Gemini reviewed them. Claude also worded many of the picture labels, which were redrawn with scripts. I directed the work and decided what went in.
@@ -151,6 +153,6 @@ If you want Sega's translation as Sega made it, buy *Puyo Puyo Tetris* on PC or 
 
 ## License
 
-The tools and documents here are GPL-3.0-or-later; see [LICENSE](LICENSE) and [NOTICE](NOTICE). That doesn't cover Sega's game content or the files carried over from the earlier fan translation.
+The tools and documents here are GPL-3.0-or-later; see [LICENSE](LICENSE) and [NOTICE](NOTICE). That doesn't cover Sega's game content or the files carried over from the earlier fan translation, or SRKTiberious's logo.
 
 *Puyo Puyo Tetris* is © Sega, and Tetris is a trademark of Tetris Holding. This is an unofficial fan patch and isn't affiliated with or endorsed by either.

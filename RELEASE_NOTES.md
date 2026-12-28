@@ -1,8 +1,16 @@
 # Release notes
 
-The current version is **1.1.9** for the game and **0.3.4** for the DLC. Every version is on the same [release page](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest), and the files there are replaced each time.
+The current version is **1.1.10** for the game and **0.3.4** for the DLC. Every version is on the same [release page](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest), and the files there are replaced each time.
 
 ## What's new
+
+New in 1.1.10:
+
+- **The logo on the HOME menu looks right.** The "PuyoPuyo" half had a white cloud around its letters, because the English lettering sat on the shape made for the Japanese logo. It has a shape of its own now, which SRKTiberious made in 2019 from Sega's artwork. ok-andy pointed out the problem, tracked that logo down, wrote the first version of the fix and tried it on a 3DS with 1.1.9.
+
+<img src="images/home-logo.png" width="800" alt="The HOME menu logo in 1.1.9, with a white cloud around PuyoPuyo, and in 1.1.10 without it">
+
+Inside the game only the version number on the title screen changed. If you're on 1.1.9, only the game needs patching again. If your Luma folder is already 1.1.9, you can skip this one, since it can't change that logo. If it's older, replace it. The DLC is still 0.3.4, so only install it again if yours is older.
 
 New in 1.1.9:
 
@@ -12,18 +20,9 @@ New in 1.1.9:
 - **The Adventure map labels are readable.** The letters of "Game Type" and "Win Condition" ran into each other. A pop-up that said "Chapter 2" now says "Act 2", like the rest of the game.
 - **More small pictures are in English,** such as the previews in Solo and Multiplayer Arcade and a heading on one Puzzle League results screen.
 
-New in 1.1.8 and DLC 0.3.4, which came out just before it:
-
-- **DLC voices match the text again.** In two EX chapter 9 scenes the English voice ran one line behind what was on screen, and three lines in EX chapters 8 and 9 were still spoken in Japanese. The Japanese-voice edition never had this.
-- **DLC story lines say the right thing.** Some lines in EX chapters 8 to 10 showed only dots, and some belonged to a different scene. They're Sega's own English now.
-- **The lessons are easier to follow.** Some lines ran past the edge of their white box, a few instructions told you the wrong thing, and there were typos.
-- **Pictures look cleaner.** Some had gone slightly grey, some labels were cut off or spilled over their button, and a few still had Japanese on them.
-- **The DLC patch file works from your own dump.** Up to DLC 0.3.3 it couldn't if you followed its readme, because I'd made it from the wrong kind of file. The ready-made DLC was never affected.
-
-If you're on 1.1.8, only the game needs patching again, or the Luma folder downloading again. The DLC stays as it is.
-
 ## Version history
 
+- **1.1.10**: the white cloud around the English logo on the HOME menu is gone.
 - **1.1.9**: units on the mission goals, the wins line on the Stats screen, "Ready?", two map labels and more small pictures.
 - **1.1.8 / DLC 0.3.4**: DLC voices and story lines corrected, lesson and hint text fixed, pictures and shop icons cleaned up, club greetings in English, and a DLC patch file that works.
 - **1.1.7**: the line a character says when you clear a stage no longer touches the edge of its bubble.
@@ -54,7 +53,7 @@ If you're on 1.1.8, only the game needs patching again, or the Luma folder downl
 
 ## What has been tested
 
-1.1.9 runs on an original 3DS with DLC 0.3.4 installed. I haven't gone through every changed screen there. In an emulator, both editions start and the changed screens I could reach look right. [TESTING.md](TESTING.md) has what's been checked and what hasn't.
+1.1.10 with English voices is installed on my original 3DS, and the new logo looks right on its HOME menu. The rest of the game is the same as 1.1.9, which runs there with DLC 0.3.4, though I haven't gone through every changed screen. In an emulator, both editions show the logo and start. The Japanese-voice edition of 1.1.10 hasn't been on a console yet. [TESTING.md](TESTING.md) has what's been checked and what hasn't.
 
 ## Known problems
 
@@ -72,4 +71,4 @@ Which file you need is in the [README](README.md#install), with every [size and 
 
 ## Credits
 
-Sega for the game, text and voices. ongo_gablogian and the original translation team, and Partyderp64, for the earlier fan translation this started from. The full credits are in the [README](README.md#credits).
+Sega for the game, text and voices. ongo_gablogian and the original translation team, and Partyderp64, for the earlier fan translation this started from. SRKTiberious for the logo on the HOME menu, and ok-andy for finding the fault in the old one and the logo that fixes it. The full credits are in the [README](README.md#credits).

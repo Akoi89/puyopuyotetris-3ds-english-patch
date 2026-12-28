@@ -26,7 +26,7 @@ What was changed screen by screen, what's still Japanese or a little off, and wh
 | Endless-mode record card | 1.0.3 and later: "Best Record", "This Run" and the "beaten" count redrawn with the gradient plates inpainted. 1.1.2 redraws the same two pictures (the toko archive's num_tournament and pla_tournament entries, which the 1.1.1 image review lists with that "Best Record" / "This Run" / "beaten" lettering) in Sega's own wording and art: "Wins", "High Score:" and "Final Score:". Not yet seen on a live screen. |
 | Swap-mode call logos | Sega's official English "Puyo" / "Tetris" logo art, taken from the Steam release's English swap texture (the 3DS texture at 4x) and scaled down into place |
 | Official Steam sprites | 222 redrawn labels replaced with Sega's official English sprites matched by text against the Steam release, including the Broadcast Station and Club mode pills with their proper two-tone outlines; plus the 11 Replay Report badge rows, the 15 Puzzle League rank pills, and the Broadcast Station TV logo (Sega's "World Broadcast" mark), none of which the label match had caught. 1.1.1 added the mission-screen "New!" tag, the second set of Broadcast Station badges, and the DLC shop sign and icon, all matched the same way. The mission tag and the DLC shop sign and icon were confirmed on screen in Azahar on 28 September 2026; the Broadcast Station badges are still checked only as rendered images. |
-| HOME menu banner | Sega's official English "PuyoPuyo" logo swapped into the shared texture in place of the Japanese one, keeping Sega's TETRIS art untouched; this comes only with the patched CIA, since a Luma folder can't change a banner |
+| HOME menu banner | an English version of the logo by SRKTiberious (2019), made from Sega's artwork, with a 3D shape that follows the English letters. Up to 1.1.9 it was Sega's English logo drawn onto the shape of the Japanese one, which left a white cloud around the letters. This comes only with the patched CIA, since a Luma folder can't change a banner |
 
 The Japanese-voice edition has the same text and pictures. The voice rows don't apply to it.
 
@@ -110,7 +110,8 @@ Outside the game:
 - `import_fan_banks.py`: re-imports the 13 battle banks the earlier fan
   translation had already made English, at Sega's sample rate, so all 37
   battle banks are this project's own encode.
-- `banner_build.py`: swaps only the Japanese logo slot in the HOME menu
+- `banner_logo.py`: puts SRKTiberious's English logo model into all 12 region slots of the HOME menu banner. The model itself isn't in this repo.
+- `banner_build.py`: the banner up to 1.1.9. It swaps only the Japanese logo slot in the HOME menu
   banner's shared RGB565 texture for Steam's high-resolution English logo,
   downscaled with Lanczos, keeping Sega's TETRIS art and the rest of the
   texture untouched, then rebuilds the CBMD.
