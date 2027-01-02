@@ -1,6 +1,6 @@
 # <a name="puyo-puyo-tetris-3ds-english-patch"></a>Puyo Puyo Tetris - English Patch for Nintendo 3DS
 
-The Nintendo 3DS version of *Puyo Puyo Tetris* was only released in Japan. This patch gives it Sega's official English localization from the Steam release: the Adventure story with its voice acting, the battle voices, the menus and lessons, and the three DLC story chapters. It isn't a new translation.
+The Nintendo 3DS version of *Puyo Puyo Tetris* was only released in Japan. This patch gives it Sega's official English localization from the Steam release: the Adventure story with its voice acting, the battle voices, the menus and lessons, and the three DLC story chapters.
 
 There are two editions, one with English voices and one with Japanese voices. Both have the same English text and graphics, and both need your own copy of the Japanese game.
 
@@ -66,8 +66,8 @@ Leave the Japanese game installed the whole time. The patched one installs over 
 1. Hold Start while you turn on the 3DS to open GodMode9. If a menu comes up first, pick GodMode9. Press HOME, choose Title manager, then the SD card, and find the game itself (`0004000000101200`), not its update or DLC. Press A on it, then Manage Title, then **Build CIA (legit)**. Don't pick Build CIA (standard), because that one decrypts. The file ends up in `gm9/out` on the SD card.
 2. Turn off the 3DS, put the SD card in your PC and copy the file over. Check that its size is 475,202,624 bytes (right click, Properties, the Size line). If it's different, stop and see [Getting the right dump](INSTALL.md#getting-the-right-dump).
 3. Extract Batch CIA 3DS Decryptor to a new folder, put the `.cia` in it and run `Batch CIA 3DS Decryptor.bat`. You should end up with a file ending in `-decrypted.cci`, 475,189,248 bytes. If it's missing or a different size, stop and see [More fixes](INSTALL.md#more-fixes). Keep this file, because every later update needs it.
-4. From the [latest release](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest), download `PuyoPuyoTetris-Base-xdelta.zip` and `PuyoPuyoTetris-DLC-patched.cia`. The second one is the English DLC, ready to install.
-5. Extract the zip to another new folder. It has the patch and `xdelta3.exe` in it. Copy the `-decrypted.cci` into that folder and rename the copy to `game.cci`. If Windows hides file extensions, type only `game`. Open the folder in File Explorer, click the address bar, type `cmd` and press Enter. Run this in the Command Prompt window that opens. It prints nothing when it works, so wait until the prompt comes back.
+4. From the [latest release](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest), download `PuyoPuyoTetris-Base-xdelta.zip` and, if you want the DLC in English, `PuyoPuyoTetris-DLC-patched.cia`, which is ready to install.
+5. Extract the zip to another new folder. It has the patch and `xdelta3.exe` in it. Copy the `-decrypted.cci` into that folder and rename the copy to `game.cci`. If Windows hides file extensions, type only `game`. Open the folder in File Explorer, click the address bar, type `cmd.exe` and press Enter. Run this in the Command Prompt window that opens. It prints nothing when it works, so wait until the prompt comes back.
 
    ```bat
    xdelta3.exe -d -s game.cci PuyoPuyoTetris-EN-voices-1.1.10.xdelta PuyoPuyoTetris-EN-voices-1.1.10.cia
@@ -79,8 +79,8 @@ Leave the Japanese game installed the whole time. The patched one installs over 
    certutil -hashfile PuyoPuyoTetris-EN-voices-1.1.10.cia SHA256
    ```
 
-7. Copy `PuyoPuyoTetris-EN-voices-1.1.10.cia` and `PuyoPuyoTetris-DLC-patched.cia` anywhere on your SD card. If you have a folder called `luma/titles/0004000000101200` on the card, rename or delete it, because its files would load over the patch. Put the card back in the 3DS.
-8. Open FBI, choose SD, press A on the patched game and pick **Install CIA**. If you don't have Sega's v1.2.0 update yet, install that next. If you do, leave it as it is. Then install the DLC the same way. **Use FBI for the DLC**, because the standard Custom Install can't install it.
+7. Copy `PuyoPuyoTetris-EN-voices-1.1.10.cia`, and the DLC if you downloaded it, anywhere on your SD card. If you have a folder called `luma/titles/0004000000101200` on the card, add `-backup` to its name, because its files would load over the patch. Put the card back in the 3DS.
+8. Open FBI, choose SD, press A on the patched game and pick **Install CIA**. If you don't have Sega's v1.2.0 update yet, install that next. If you do, leave it as it is. Then, if you downloaded it, install the DLC the same way. **Use FBI for the DLC**, because the standard Custom Install can't install it.
 9. Start the game. The pink strip under the logo should say **ENG 1.1.10**.
 
 ### <a name="other-ways-to-install-and-play"></a>Other installation options
@@ -94,7 +94,7 @@ You need the original `.cci` you patched last time. An already patched `.cia` wo
 
 Patch that `.cci` again from step 4, or with the [Japanese-voice steps](INSTALL.md#japanese-voices), check the hash and install the new `.cia` over the old one. Don't delete the game first.
 
-If your DLC is older than 0.3.4, or you aren't sure, install the new one over it. If it's already 0.3.4, leave it.
+If your DLC is older than 0.3.4, or you aren't sure, install the new one over it. If it's already 0.3.4 with the voices you want, leave it. The two voice editions each have their own DLC file.
 
 If your Luma folder is already 1.1.9, you can skip 1.1.10, because the folder can't change the HOME Menu logo. If it's older, delete the old `romfs` folder inside `luma/titles/0004000000101200` and copy the new one in.
 

@@ -27,7 +27,7 @@ Then decrypt it on the PC:
 3. Put the `.cia` in that folder and run `Batch CIA 3DS Decryptor.bat`.
 4. It writes `<your file name>-decrypted.cci` next to it, **475,189,248 bytes**. Don't rebuild, trim or re-pack it. Keep it, because every later update needs it.
 
-Your `.cci` won't have the same hash as mine, and that's fine. The decryptor writes a few random bytes into the file header, and the patch ignores them. Everything else has to match. The real proof is the hash of the patched `.cia` at the end.
+Your `.cci` won't have the same hash as mine, and that's fine. The decryptor writes a few random bytes into the file header, and the patch ignores them. Everything else has to match. Check the hash of the patched `.cia` at the end instead.
 
 This is only for the game. [The DLC is prepared differently](#making-the-dlc-yourself).
 
@@ -40,7 +40,7 @@ If you're updating and no longer have the original `.cci`, back up your save wit
 You need the decrypted `.cci` and `PuyoPuyoTetris-Base-xdelta.zip` from the [release page](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest). The zip has the patch and `xdelta3.exe` in it. `PuyoPuyoTetris-xdelta-patches-1.1.10.zip` works too: it holds the same patch plus the one for the DLC.
 
 1. Extract the zip to a new folder on your PC, copy the `.cci` into it and rename the copy to `game.cci`. If Windows hides file extensions, type only `game`.
-2. Open the folder in File Explorer, click the address bar, type `cmd` and press Enter. This opens a Command Prompt window. Use that one, not PowerShell.
+2. Open the folder in File Explorer, click the address bar, type `cmd.exe` and press Enter. This opens a Command Prompt window. Use that one, not PowerShell.
 3. Run this:
 
    ```bat
@@ -155,7 +155,7 @@ This method needs no dumping, decrypting or patching. Luma3DS loads the English 
 2. In Luma3DS, turn on **Enable game patching**: hold Select while the console boots, tick it, and press Start to save.
 3. Download `PuyoPuyoTetris-LayeredFS.zip` from the [release page](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest) and extract it. For Japanese voices it's `PuyoPuyoTetris-JP-voices-LayeredFS.zip`.
 4. Copy its `luma` folder to the root of your SD card, merging it with the `luma` folder that's already there. **Don't replace that folder.** It holds your other Luma files. You should end up with `luma/titles/0004000000101200/romfs` and a lot of folders inside it.
-5. Install the DLC with FBI, as in [Installing](#installing). A Luma folder can't change DLC.
+5. If you want the DLC, install the file for your voices with FBI: `PuyoPuyoTetris-DLC-patched.cia` for English or `PuyoPuyoTetris-DLC-JP-voices-0.3.4.cia` for Japanese. A Luma folder can't change DLC.
 6. Start the game. The title screen should say **ENG 1.1.10**.
 
 To update, or to switch between English and Japanese voices, delete the `romfs` folder inside `luma/titles/0004000000101200` first and then copy the new one in. If you only merge them, old files stay behind. To go back to the original game, just delete it. Your saves aren't touched either way.
@@ -165,9 +165,9 @@ To update, or to switch between English and Japanese voices, delete the `romfs` 
 - **"Target window checksum mismatch":** the source isn't the file the patch was made from. Usually GodMode9 decrypted or trimmed the dump, or it was built with Build CIA (standard), or the English version was installed when you dumped. [Dump it again](#getting-the-right-dump).
 - **The output has the right size but the wrong hash:** don't install it. Check that you hashed the new file, and that the zip matches the [hash in the README](README.md#files). If both are right, the source is the problem.
 - **The DLC patch is refused:** check the hash of `dlc-joined.bin` first. If you ran the decryptor on the DLC, start again from the encrypted dump.
-- **"xdelta3.exe is not recognized":** the window isn't open in the folder that has the files, or you're in PowerShell. Open it from the address bar with `cmd`.
+- **"xdelta3.exe is not recognized":** the window isn't open in the folder that has the files, or you're in PowerShell. Open it from the address bar with `cmd.exe`.
 - **The decryptor doesn't produce a `.cci`:** check that you dumped the game itself, title ID `0004000000101200`, and not the update or the DLC.
-- **The title screen doesn't say ENG 1.1.10:** check that the install finished. If you installed the patched `.cia`, also remove any `luma/titles/0004000000101200` folder, since its files load over the patched ones.
+- **The title screen doesn't say ENG 1.1.10:** check that the install finished. If you installed the patched `.cia`, also rename any `luma/titles/0004000000101200` folder, since its files load over the patched ones.
 - **The Luma folder does nothing:** check that Enable game patching is on, and that the folder is spelled exactly `luma/titles/0004000000101200/romfs`.
 - **English and Japanese are mixed with the Luma folder:** zips from before 28 October 2026 were missing about 120 files. Download the current one, delete the old `romfs` folder and copy the new one in.
 - **The DLC crashes Azahar:** it doesn't work in that emulator. Installing it crashed the one version I tried, and with the files put in by hand the game stopped when I switched to the EX chapters. Sega's own DLC is fine there.
