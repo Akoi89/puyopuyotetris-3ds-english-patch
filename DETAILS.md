@@ -1,43 +1,44 @@
 # Details
 
-What was changed screen by screen, what's still Japanese or a little off, and what each tool does. To install the patch, see the [README](README.md).
+This page lists the changes by area, the remaining Japanese and known flaws, and what each tool does. To install the patch, see the [README](README.md#installation).
 
-- [What was done](#what-was-done)
-- [Still Japanese, or not quite right](#still-japanese-or-not-quite-right)
+- [Changes by area](#what-was-done)
+- [Remaining Japanese and known flaws](#still-japanese-or-not-quite-right)
 - [How it works](#how-it-works)
 - [Which numbers you can reproduce](#which-numbers-you-can-reproduce)
 
-## What was done
+## <a name="what-was-done"></a>Changes by area
 
 | Area | What was done |
 |---|---|
 | Text | 1,411 base strings and 875 DLC strings. Sega's Steam text where it exists; 392 lines were made for the 3DS-only screens (Chapter 0 prologue, Club, SpotPass, errors, shop); Claude drafted them and Gemini reviewed them. 1.1.1 replaced 367 base lines that had still carried the earlier fan translation's wording, typos and wrong numbers included, with Sega's own text for the same lines, rewrapped for the 3DS bubble; 2 bubbles grew a line taller to hold the result. Booted in Azahar on 28 September 2026: the opening story scene played with the new text, the first line confirmed against the game data and the screen captures showing the lines after it; most of the remaining rewritten lines have not been seen running yet. |
-| In-battle, select and title-call voices | 24 Japanese character banks replaced from Steam's English recordings, matched by the Japanese takes' durations (zero error); the other 13 banks, already English from the earlier fan translation, are re-imported from Steam too, so all 37 battle banks are this project's own encode at Sega's sample rate (`import_fan_banks.py`). Re-levelled for 1.1.0 by `voice_relevel3.py`, one encode per wave from Steam's recording: 1,626 of 1,641 waves re-levelled, 15 kept the 1.0.15 bytes; battle waves within 1 LU of the Japanese take went from 772 to 998 of 1,519, more than 2 LU under from 311 to 59. |
+| In-battle, select and title-call voices | 24 Japanese character banks replaced from Steam's English recordings, matched by the Japanese takes' durations (zero error); the other 13 banks, already English from the earlier fan translation, are re-imported from Steam too, so all 37 battle banks in the base game (24 standard and 13 alternate) are this project's own encode at Sega's sample rate (`import_fan_banks.py`). Re-levelled for 1.1.0 by `voice_relevel3.py`, one encode per wave from Steam's recording: 1,626 of 1,641 waves re-levelled, 15 kept the 1.0.15 bytes; battle waves within 1 LU of the Japanese take went from 772 to 998 of 1,519, more than 2 LU under from 311 to 59. |
 | DLC story voices | 763 of 763 clips as of DLC 0.3.4 (20 of them were one line out of step until then, and three were still Japanese). Re-levelled for 1.1.0 by the same tool: 755 of 760 re-levelled, 5 kept the 0.2.8 bytes; within 1 LU of the Japanese take went from 479 to 538 of 760. |
 | Base game story (Adventure) voices | 2,320 of 2,321 MZV streams re-imported from Steam's recording for 1.1.0 (`import_story_voices.py` with `voice_relevel3.py`), each aimed at the Japanese stream's loudness; the English-only MZV_07_01_1_039 has no Japanese take or matching Steam row and keeps its shipped audio. 1.1.1 re-levels the same 2,320 streams a second time, gentler: lines louder than the Japanese take come down to it, and lines quieter rise toward it only as far as a 2% limiting cap allows, so nothing squashes; 1,145 files changed from the 1.1.0 bytes, 1,175 stayed byte-identical; raised lines land at or within 0.1 LU above the Japanese level, and no stream has a clipped run of samples. Not yet heard running. |
 | Online UI textures | 1,028 label boxes across the Club, Puzzle League, standby, replay and shop screens, 806 of them redrawn here and 222 using Sega's own sprites. 1.1.1 added Sega's official English for the Adventure mission screen's "New!" tag, the Broadcast Station badges (11) on both places that screen appears, and the DLC stage's shop sign and stage-select icon. Booted in Azahar on 28 September 2026: the mission screen's tag and the DLC stage's shop sign showed correctly; the Broadcast Station screens are online-only and still checked only as rendered images, not confirmed running. |
-| Redrawn pictures (1.1.3) | Three more Japanese leftovers redrawn in five archives, both editions. The Tetris combo bar was drawn as "COMBO" in 1.1.3 and is the original "REN" picture again in 1.1.4 (the game's combo number covered the first two letters) and the chain notice beside it says "CHAIN!" and "LINES". The replay speed hint strip says "Press left/right to adjust playback speed!", in Sega's wording. The Magic School gate sign was the Japanese "pu" character on both pillars, in three background pictures (battles, the small school scene and cutscenes); it is a P now. Checked by reading the pictures back out of the built files, and in Azahar only the title stamp (ENG 1.1.3) and the gate letter in the Staff Roll; the combo bar and the CHAIN!/LINES notice (neither has come up in a match yet), the replay hint, and the gate in battles and cutscenes have not been seen. |
-| Redrawn pictures (1.1.2) | 111 pictures redrawn from Sega's original Japanese art: 105 in the base game (33 archives) and 6 on the DLC chapter title strips (6 archives). The earlier English lettering had problems, so plates, pills and icons that an earlier pass had erased are restored, the lettering follows the original's outline, shading and size, text in grids is one consistent size, and some Japanese leftovers are English now. Some textures were slightly washed out or see-through from a 4-bit colour rounding that came in with the earlier fan translation, and are exact again. Small wording changes: the wins counter (was "beaten"), "Chain FX" for the Chain Animations option, "chains+" and "colors+" in a rule tip, "RANK" on the club rank pill, "Interstellar Dream" (was "An Interstellar Dream") on a DLC chapter strip, the tournament card's "Wins" / "High Score:" / "Final Score:" (were "beaten" / "Best Record" / "This Run"), and "Big Bang Mode" (was "Bing Bang Mode"). Two main menu tile previews are among the pictures: the Online tile now reads "Must Watch!" and "Choose a replay", and the My Data Options tile shows "Tokyo" for Location. The "Ready" call (a picture shown before a match) was redrawn after an emulator pass showed its last letter cut off, and shows whole in the second pass. Checked on an emulator only (Azahar, English-voice edition): the "Ready" call in six solo modes (Endless Puyo, Endless Fever, Marathon, Sprint, Tiny Puyo, Ultra), the two tile previews and the Endless Puyo Puyo mode card; not in a versus match. |
+| Redrawn graphics (1.1.3) | Three more Japanese leftovers redrawn in five archives, both editions. The Tetris combo bar was drawn as "COMBO" in 1.1.3 and is the original "REN" graphic again in 1.1.4 (the game's combo number covered the first two letters) and the chain notice beside it says "CHAIN!" and "LINES". The replay speed hint strip says "Press left/right to adjust playback speed!", in Sega's wording. The Magic School gate sign was the Japanese "pu" character on both pillars, in three background graphics (battles, the small school scene and cutscenes); it is a P now. Checked by reading the graphics back out of the built files, and in Azahar only the title stamp (ENG 1.1.3) and the gate letter in the Staff Roll; the combo bar and the CHAIN!/LINES notice (neither has come up in a match yet), the replay hint, and the gate in battles and cutscenes have not been seen. |
+| Redrawn graphics (1.1.2) | 111 graphics redrawn from Sega's original Japanese art: 105 in the base game (33 archives) and 6 on the DLC chapter title strips (6 archives). The earlier English lettering had problems, so plates, pills and icons that an earlier pass had erased are restored, the lettering follows the original's outline, shading and size, text in grids is one consistent size, and some Japanese leftovers are English now. Some textures were slightly washed out or see-through from a 4-bit color rounding that came in with the earlier fan translation, and are exact again. Small wording changes: the wins counter (was "beaten"), "Chain FX" for the Chain Animations option, "chains+" and "colors+" in a rule tip, "RANK" on the club rank pill, "Interstellar Dream" (was "An Interstellar Dream") on a DLC chapter strip, the tournament card's "Wins" / "High Score:" / "Final Score:" (were "beaten" / "Best Record" / "This Run"), and "Big Bang Mode" (was "Bing Bang Mode"). Two main menu tile previews are among the graphics: the Online tile now reads "Must Watch!" and "Choose a replay", and the My Data Options tile shows "Tokyo" for Location. The "Ready" call (a graphic shown before a match) was redrawn after an emulator pass showed its last letter cut off, and shows whole in the second pass. Checked on an emulator only (Azahar, English-voice edition): the "Ready" call in six solo modes (Endless Puyo, Endless Fever, Marathon, Sprint, Tiny Puyo, Ultra), the two tile previews and the Endless Puyo Puyo mode card; not in a versus match. |
 | DLC shop icons | 33 redrawn, plus 1.1.1's DLC stage shop sign and icon above. |
 | Font atlases | the game pre-renders only the glyphs each screen uses; every screen that gained English got a matching atlas, verified per section |
 | Character-select pick lines | all 24 (the fan patch had only 15), matched to Steam's English pick bank by duration |
 | Title-screen announcer | the boot call, matched to Steam's title_set_bank by duration across all four takes |
 | Boot notice and DLC map plates | re-wrapped/re-fitted into the Japanese texture's own ink window after a first pass cut them off |
-| Endless-mode record card | 1.0.3 and later: "Best Record", "This Run" and the "beaten" count redrawn with the gradient plates inpainted. 1.1.2 redraws the same two pictures (the toko archive's num_tournament and pla_tournament entries, which the 1.1.1 image review lists with that "Best Record" / "This Run" / "beaten" lettering) in Sega's own wording and art: "Wins", "High Score:" and "Final Score:". Not yet seen on a live screen. |
+| Endless-mode record card | 1.0.3 and later: "Best Record", "This Run" and the "beaten" count redrawn with the gradient plates inpainted. 1.1.2 redraws the same two graphics (the toko archive's num_tournament and pla_tournament entries, which the 1.1.1 image review lists with that "Best Record" / "This Run" / "beaten" lettering) in Sega's own wording and art: "Wins", "High Score:" and "Final Score:". Not yet seen on a live screen. |
 | Swap-mode call logos | Sega's official English "Puyo" / "Tetris" logo art, taken from the Steam release's English swap texture (the 3DS texture at 4x) and scaled down into place |
 | Official Steam sprites | 222 redrawn labels replaced with Sega's official English sprites matched by text against the Steam release, including the Broadcast Station and Club mode pills with their proper two-tone outlines; plus the 11 Replay Report badge rows, the 15 Puzzle League rank pills, and the Broadcast Station TV logo (Sega's "World Broadcast" mark), none of which the label match had caught. 1.1.1 added the mission-screen "New!" tag, the second set of Broadcast Station badges, and the DLC shop sign and icon, all matched the same way. The mission tag and the DLC shop sign and icon were confirmed on screen in Azahar on 28 September 2026; the Broadcast Station badges are still checked only as rendered images. |
-| HOME menu banner | an English version of the logo by SRKTiberious (2019), made from Sega's artwork, with a 3D shape that follows the English letters. Up to 1.1.9 it was Sega's English logo drawn onto the shape of the Japanese one, which left a white cloud around the letters. This comes only with the patched CIA, since a Luma folder can't change a banner |
+| HOME Menu banner | an English version of the logo by SRKTiberious (2019), made from Sega's artwork, with a 3D shape that follows the English letters. Up to 1.1.9 it was Sega's English logo drawn onto the shape of the Japanese one, which left a white cloud around the letters. This comes only with the patched CIA, since a Luma folder can't change a banner |
 
-The Japanese-voice edition has the same text and pictures. The voice rows don't apply to it.
+The Japanese-voice edition has the same text and graphics. The voice rows don't apply to it.
 
-## Still Japanese, or not quite right
+## <a name="still-japanese-or-not-quite-right"></a>Remaining Japanese and known flaws
 
 Still Japanese:
 
-- **The electronic manual** you open from the HOME menu.
+- **The electronic manual** you open from the HOME Menu.
+- **The DLC's alternate battle voices,** for 12 characters. These are still Sega's Japanese recordings in both editions. I found this in the files and haven't checked it in the game.
 - **The name entry keyboards,** which hold the hiragana, katakana and kanji you can type, and some developer tables. These are Japanese on purpose.
-- **Six other pictures.** One holds six small previews from the online menus (league standings, stats, game settings, the EX chapter 8 tile, a replay tile and club info). Two are rule settings pictures (Classic, Wins, Margin Time and similar labels), and I haven't confirmed that the game shows either. The others are the vertical club sign-up label and two Puzzle League emblems, one with faint laurels and one too dark for me to read.
-- **Four small rank pictures,** the Japanese mark that follows a rank number on two replay and league screens.
+- **Six other graphics.** One holds six small previews from the online menus (league standings, stats, game settings, the EX chapter 8 tile, a replay tile and club info). Two are rule settings graphics (Classic, Wins, Margin Time and similar labels), and I haven't confirmed that the game shows either. The others are the vertical club sign-up label and two Puzzle League emblems, one with faint laurels and one too dark for me to read.
+- **Four small rank graphics,** the Japanese mark that follows a rank number on two replay and league screens.
 - **A few vertical or rotated labels on the league result screen,** such as "you lose" and "congratulations". They don't separate cleanly from the artwork around them.
 - **A faint Puzzle League medal crest.** Sega's own English version read worse once it was fitted here.
 - **The Slot rule's "N more Puyo" counter and a handful of online menu preview cards.** Sega's PC version has no English art for them.
@@ -45,7 +46,7 @@ Still Japanese:
 
 Not quite right:
 
-- **Voices can sound a touch less crisp than on PC.** Every English voice is converted again from the PC recordings, with an encoder a little weaker than Sega's. Pitch and timing are correct.
+- **Voices can sound slightly less crisp than on PC.** Every English voice is re-encoded from the PC recordings, with an encoder a little weaker than Sega's. Pitch and timing are correct.
 - **A few labels are wider than the box the original art had,** and some of the small grids use narrow lettering to fit.
 - **Prefecture buttons in the online rankings are tiny:** nine-letter names in boxes drawn for two kanji.
 - **Mode names in the online menus (Fusion, Swap, Party, Big Bang) are plain white,** where the Japanese had a thick two-tone outline.
@@ -110,8 +111,8 @@ Outside the game:
 - `import_fan_banks.py`: re-imports the 13 battle banks the earlier fan
   translation had already made English, at Sega's sample rate, so all 37
   battle banks are this project's own encode.
-- `banner_logo.py`: puts SRKTiberious's English logo model into all 12 region slots of the HOME menu banner. The model itself isn't in this repo.
-- `banner_build.py`: the banner up to 1.1.9. It swaps only the Japanese logo slot in the HOME menu
+- `banner_logo.py`: puts SRKTiberious's English logo model into all 12 region slots of the HOME Menu banner. The model itself isn't in this repo.
+- `banner_build.py`: the banner up to 1.1.9. It swaps only the Japanese logo slot in the HOME Menu
   banner's shared RGB565 texture for Steam's high-resolution English logo,
   downscaled with Lanczos, keeping Sega's TETRIS art and the rest of the
   texture untouched, then rebuilds the CBMD.
@@ -131,7 +132,7 @@ that ship here (the text and archive formats, the encoders and writers, the atla
 the same ones used to build the result, but the specific scripts that picked which of the
 367 lines to replace and re-ran the loudness match are not published.
 
-The scripts that staged and checked 1.1.2's 111 and 1.1.3's redrawn pictures are working scripts; they are not in `tools/`.
+The scripts that staged and checked 1.1.2's 111 and 1.1.3's redrawn graphics are working scripts; they are not in `tools/`.
 
 ## Which numbers you can reproduce
 
@@ -140,4 +141,4 @@ Nearly every count here can be reproduced with the tools in [`tools/`](tools/). 
 - The two string totals, 1,411 and 875, came from a count made while the work was going on, so treat them as approximate.
 - The voice level tools used from 1.0.8 to 1.1.1 need helper scripts that aren't published.
 - `import_story_voices.py` and `voice_relevel3.py`, named above, aren't in `tools/`.
-- The scripts that made and checked the pictures redrawn in 1.1.2 and 1.1.3 aren't in `tools/` either.
+- The scripts that made and checked the graphics redrawn in 1.1.2 and 1.1.3 aren't in `tools/` either.

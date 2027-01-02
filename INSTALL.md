@@ -1,6 +1,6 @@
 # Install guide
 
-The short version is in the [README](README.md#install). This page has the details, the other ways to install, and more fixes.
+The [README](README.md#installation) has the main steps. This page covers them in more detail, along with the Japanese-voice edition, the Luma folder, patching your own DLC and troubleshooting.
 
 - [Getting the right dump](#getting-the-right-dump)
 - [Getting the original back](#getting-the-original-back)
@@ -22,14 +22,14 @@ The patch turns a **decrypted `.cci`** of the Japanese game into the patched `.c
 
 Then decrypt it on the PC:
 
-1. Check the size of the dumped `.cia` (right click, Properties, the Size line). Mine is **475,202,624 bytes**. If yours is different, dump it again before you spend time decrypting.
+1. Check the size of the dumped `.cia` (right click, Properties, the Size line). It should be **475,202,624 bytes**. If it's different, dump it again before you spend time decrypting.
 2. Get [Batch CIA 3DS Decryptor](https://gbatemp.net/download/batch-cia-3ds-decryptor.35098/) and extract it to a new folder.
 3. Put the `.cia` in that folder and run `Batch CIA 3DS Decryptor.bat`.
-4. It writes `<your file name>-decrypted.cci` next to it, **475,189,248 bytes**. Don't rebuild, trim or re-pack it.
+4. It writes `<your file name>-decrypted.cci` next to it, **475,189,248 bytes**. Don't rebuild, trim or re-pack it. Keep it, because every later update needs it.
 
 Your `.cci` won't have the same hash as mine, and that's fine. The decryptor writes a few random bytes into the file header, and the patch ignores them. Everything else has to match. The real proof is the hash of the patched `.cia` at the end.
 
-This is only for the game. [The DLC is different](#making-the-dlc-yourself).
+This is only for the game. [The DLC is prepared differently](#making-the-dlc-yourself).
 
 ## Getting the original back
 
@@ -39,15 +39,15 @@ If you're updating and no longer have the original `.cci`, back up your save wit
 
 You need the decrypted `.cci` and `PuyoPuyoTetris-Base-xdelta.zip` from the [release page](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/releases/latest). The zip has the patch and `xdelta3.exe` in it. `PuyoPuyoTetris-xdelta-patches-1.1.10.zip` works too: it holds the same patch plus the one for the DLC.
 
-1. Extract the zip to a new folder on your PC, put the `.cci` in it and rename that to `game.cci`. If Windows hides file extensions, type only `game`.
-2. Open the folder in File Explorer, click the address bar, type `cmd` and press Enter. A black Command Prompt window opens. Use that one, not PowerShell.
+1. Extract the zip to a new folder on your PC, copy the `.cci` into it and rename the copy to `game.cci`. If Windows hides file extensions, type only `game`.
+2. Open the folder in File Explorer, click the address bar, type `cmd` and press Enter. This opens a Command Prompt window. Use that one, not PowerShell.
 3. Run this:
 
    ```bat
    xdelta3.exe -d -s game.cci PuyoPuyoTetris-EN-voices-1.1.10.xdelta PuyoPuyoTetris-EN-voices-1.1.10.cia
    ```
 
-   It prints nothing when it works. If the source is wrong, it stops with an error.
+   It prints nothing when it works, so wait until the prompt comes back. If the source is wrong, it stops with an error.
 
 4. Check the result:
 
@@ -69,9 +69,9 @@ The order matters:
 
 1. **The patched game.** It replaces the Japanese one, so don't delete that first. Your save carries over.
 2. **Sega's v1.2.0 update,** the Japanese one, as it is. If you already have it, there's nothing to do.
-3. **The DLC,** `PuyoPuyoTetris-DLC-patched.cia` or the one you made. If an older version is installed, install this one over it.
+3. **The DLC,** `PuyoPuyoTetris-DLC-patched.cia` or the one you made. It's optional, and the game runs without it. If an older version is installed, install this one over it.
 
-Use FBI for the DLC. The ordinary Custom Install can't install it and lists it as Failed. The file isn't damaged: it leaves out the empty parts of Sega's DLC, which is why the game starts faster with it, and Custom Install doesn't make all the folders the remaining parts need. [Version 2.1-fork4 of my fork](https://github.com/Akoi89/custom-install/releases/tag/v2.1-fork4) or later installs it.
+Use FBI for the DLC. The standard Custom Install can't install it and lists it as Failed. The file isn't damaged: it leaves out the empty parts of Sega's DLC, which is why the game starts faster with it, and Custom Install doesn't make all the folders the remaining parts need. [Version 2.1-fork4 of my fork](https://github.com/Akoi89/custom-install/releases/tag/v2.1-fork4) or later installs it.
 
 The title screen should say **ENG 1.1.10**. The console lists the game as version 1.1.10 and the DLC as 0.3.4.
 
@@ -113,14 +113,14 @@ You should get the same file as the ready-made DLC, 98,583,424 bytes. Its hash i
 
 If the `parts` folder has fewer than 701 files, your console only has part of the DLC, so use the ready-made one. If the hash in step 4 is wrong, delete `parts` and `dlc-joined.bin` and try again, and if it's still wrong, dump the DLC again.
 
-DLC patch files from before 0.3.4 couldn't work by following their readme. That was my mistake. Don't use one of those with these steps. An encrypted dump you already have is fine.
+Don't use a DLC patch file from before 0.3.4 with these steps. Those couldn't work by following their readme, which was my mistake. An encrypted dump you already have is fine.
 
 ## Japanese voices
 
-This edition has the same English text and pictures, with every voice left in Japanese. It has the same title ID and the same version on the title screen as the English-voice one, so install one or the other. To tell them apart, listen to the HOME menu: this edition has Sega's Japanese voice there.
+This edition has the same English text and graphics, with every voice left in Japanese. The current version hasn't been run on a console yet. It has the same title ID and the same version on the title screen as the English-voice one, so install one or the other. To tell them apart, listen to the HOME Menu: this edition has Sega's Japanese voice there.
 
 1. Get a decrypted `.cci` of the game, as in [Getting the right dump](#getting-the-right-dump).
-2. Download `PuyoPuyoTetris-JP-voices-xdelta-patches-1.1.10.zip` and extract it to a new folder, with the `.cci` renamed to `game.cci`.
+2. Download `PuyoPuyoTetris-JP-voices-xdelta-patches-1.1.10.zip` and extract it to a new folder. Copy the `.cci` into it and rename the copy to `game.cci`.
 3. Patch the game in a Command Prompt:
 
    ```bat
@@ -149,7 +149,7 @@ There's also a [Luma folder](#luma-folder) for this edition, `PuyoPuyoTetris-JP-
 
 ## Luma folder
 
-This way skips dumping, decrypting and patching. Luma3DS loads the English files from your SD card when the game starts. It only works on top of the Japanese game, and it can't change the logo on the HOME menu.
+This method needs no dumping, decrypting or patching. Luma3DS loads the English files from your SD card when the game starts. It only works on top of the Japanese game, and it can't change the logo on the HOME Menu. The current folders haven't been run on a console yet.
 
 1. Have the original Japanese game and Sega's v1.2.0 update installed. If you already installed the patched `.cia`, you don't need this.
 2. In Luma3DS, turn on **Enable game patching**: hold Select while the console boots, tick it, and press Start to save.
@@ -166,11 +166,11 @@ To update, or to switch between English and Japanese voices, delete the `romfs` 
 - **The output has the right size but the wrong hash:** don't install it. Check that you hashed the new file, and that the zip matches the [hash in the README](README.md#files). If both are right, the source is the problem.
 - **The DLC patch is refused:** check the hash of `dlc-joined.bin` first. If you ran the decryptor on the DLC, start again from the encrypted dump.
 - **"xdelta3.exe is not recognized":** the window isn't open in the folder that has the files, or you're in PowerShell. Open it from the address bar with `cmd`.
-- **The decryptor gave me no `.cci`:** check that you dumped the game itself, title ID `0004000000101200`, and not the update or the DLC.
-- **The title screen doesn't say ENG 1.1.10:** check that the install finished, and remove any `luma/titles/0004000000101200` folder, since its files load over the patched ones.
+- **The decryptor doesn't produce a `.cci`:** check that you dumped the game itself, title ID `0004000000101200`, and not the update or the DLC.
+- **The title screen doesn't say ENG 1.1.10:** check that the install finished. If you installed the patched `.cia`, also remove any `luma/titles/0004000000101200` folder, since its files load over the patched ones.
 - **The Luma folder does nothing:** check that Enable game patching is on, and that the folder is spelled exactly `luma/titles/0004000000101200/romfs`.
-- **A mix of English and Japanese with the Luma folder:** zips from before 28 October 2026 were missing about 120 files. Download it again.
+- **English and Japanese are mixed with the Luma folder:** zips from before 28 October 2026 were missing about 120 files. Download the current one, delete the old `romfs` folder and copy the new one in.
 - **The DLC crashes Azahar:** it doesn't work in that emulator. Installing it crashed the one version I tried, and with the files put in by hand the game stopped when I switched to the EX chapters. Sega's own DLC is fine there.
 - **The game takes over a minute to start:** that's Sega's full DLC, or an English one from before 0.3.3. The current one leaves out the empty parts.
 
-Still stuck? Tell me in [issue 1](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/issues/1) how you dumped the game and what the error said.
+If none of this helps, post in [issue 1](https://github.com/Akoi89/puyopuyotetris-3ds-english-patch/issues/1) with how you dumped the game and what the error said.
